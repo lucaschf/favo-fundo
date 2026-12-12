@@ -17,5 +17,6 @@ python3 -m http.server 8000
 - X ou J atirar
 - P pausa, F tela cheia, M música, N pula a fase
 - No celular aparecem botões na tela
+- Controle de Xbox: analógico ou direcional anda (para baixo agacha), A pula, X/B/RT atira, Start pausa, View pula a fase
 
 Na tela inicial, ← → escolhem a fase. No link, `#fase-7` começa na fase 7 e `#hora-12` fixa o céu ao meio-dia.
