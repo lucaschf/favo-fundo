@@ -25,6 +25,7 @@ kbd{font:800 12px Nunito,sans-serif;background:#3d2410;border:1px solid #6b4318;
 #wrap.full canvas{width:min(100vw,100dvh*16/9);height:auto;aspect-ratio:16/9}
 #wrap:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;display:flex;align-items:center;justify-content:center}
 #wrap:fullscreen canvas{width:min(100vw,100vh*16/9);height:auto;aspect-ratio:16/9}
+#nameBox{display:none;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:#2a1406f2;border:3px solid #ffb627;border-radius:16px;padding:16px 18px;z-index:3;width:min(380px,90%);box-shadow:0 10px 40px #000a}#nameBox.on{display:block}#nameBox label{display:block;font:400 22px 'Lilita One',sans-serif;color:#ffb627;margin-bottom:10px;text-align:center}#nameBox .row{display:flex;gap:8px}#nameBox input{flex:1;font:800 18px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #6b4318;background:#120800;color:#fff3c4;min-height:44px;text-transform:uppercase}#nameBox input:focus{outline:2px solid #ffb627}#nameBox button{font:400 18px 'Lilita One',sans-serif;padding:0 16px;border-radius:10px;border:0;background:linear-gradient(#ffd35a,#e8890c);color:#3a1d05;min-height:44px;cursor:pointer}
 #pad{display:none}
 #pad button{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;border:2px solid #fff5;background:#0006;color:#fff;font:400 24px 'Lilita One',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad button{background:center/100% no-repeat;border:0;opacity:.85}#pad button.on{opacity:1;transform:scale(.92)}#pad #bl{background-image:url(btn_l.webp)}#pad #br{background-image:url(btn_r.webp)}#pad #bd{background-image:url(btn_d.webp)}#pad #bs{background-image:url(btn_s.webp)}#pad #bj{background-image:url(btn_j.webp)}
@@ -36,6 +37,7 @@ body.app{justify-content:center;height:100vh;overflow:hidden}body.app header,bod
 <body>
 <header><h1>Favo Fundo</h1><p>Um urso, um lançador de orbes de sol e um monte de vespas entre ele e o mel.</p></header>
 <div id="wrap"><canvas id="c" tabindex="0"></canvas><button id="fs" type="button" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+<form id="nameBox" autocomplete="off"><label for="nameIn">Novo recorde! Seu nome:</label><div class="row"><input id="nameIn" maxlength="12" enterkeyhint="done" spellcheck="false"><button type="submit">Salvar</button></div></form>
 <div id="pad"><button id="bl" data-k="l" aria-label="Esquerda"></button><button id="br" data-k="r" aria-label="Direita"></button><button id="bd" data-k="d" aria-label="Abaixar"></button><button id="bs" data-k="s" aria-label="Atirar"></button><button id="bj" data-k="j" aria-label="Pular"></button></div></div>
 <div id="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> andar</span><span class="k"><kbd>Espaço</kbd> ou <kbd>↑</kbd> pular</span><span class="k"><kbd>↓</kbd> abaixar</span><span class="k"><kbd>X</kbd> ou <kbd>J</kbd> atirar</span><span class="k"><kbd>P</kbd> pausa</span><span class="k"><kbd>F</kbd> tela cheia</span><span class="k"><kbd>M</kbd> música</span><span class="k">🎮 controle de Xbox: A pula, X atira, Start pausa</span><span id="btns"><button id="mus" type="button">Música: ligada</button><button id="snd" type="button">Som: ligado</button></span></div>
 <script>if(/Electron/.test(navigator.userAgent))document.body.classList.add('app')</script>
@@ -163,6 +165,14 @@ function gen(n){
 // ---------- state ----------
 let hasKey=0,shield=0,magT=0,bootT=0,selLvl=1,tapX=-1,lPrev=0,rPrev=0,shake=0,energy=100,shown=100,L=null,p=null,cam={x:0,y:0},tick=0,state='load',timer=0,score=0,lives=3,honey=0,lvl=1,best=0,power=0,chk=null,shots=[],stings=[],parts=[],levelHoney=0;
 try{best=+localStorage.getItem('favo-fundo-best')||0}catch(e){}
+let scores=[],lastName='URSO',myRank=-1;try{scores=JSON.parse(localStorage.getItem('favo-fundo-scores')||'[]');if(!Array.isArray(scores))scores=[];lastName=localStorage.getItem('favo-fundo-name')||'URSO'}catch(e){scores=[]}
+if(!scores.length&&best>0)scores=[{n:'URSO',s:best,l:1}];
+const qualifies=sc=>sc>0&&(scores.length<10||sc>scores[scores.length-1].s);
+function saveScore(name){name=(name||'').trim().toUpperCase().slice(0,12)||'URSO';lastName=name;const e={n:name,s:score,l:lvl,d:Date.now()};scores.push(e);scores.sort((a,b)=>b.s-a.s);scores=scores.slice(0,10);myRank=scores.indexOf(e);try{localStorage.setItem('favo-fundo-scores',JSON.stringify(scores));localStorage.setItem('favo-fundo-name',name)}catch(err){}}
+const nameBox=document.getElementById('nameBox'),nameIn=document.getElementById('nameIn');
+function askName(){state='name';nameIn.value=lastName;nameBox.classList.add('on');setTimeout(()=>{try{nameIn.focus();nameIn.select()}catch(e){}},30)}
+function finishName(){if(state!=='name')return;saveScore(nameIn.value);nameBox.classList.remove('on');state='over';timer=40;cv.focus()}
+nameBox.addEventListener('submit',e=>{e.preventDefault();finishName()});
 let maxLvl=1;try{maxLvl=Math.max(1,+localStorage.getItem('favo-fundo-max')||1)}catch(e){}
 {const m=/^#fase-(\d{1,2})$/.exec(location.hash);if(m){maxLvl=Math.max(maxLvl,+m[1]);selLvl=Math.max(1,+m[1])}else selLvl=maxLvl}
 function reach(n){if(n>maxLvl){maxLvl=n;try{localStorage.setItem('favo-fundo-max',n)}catch(e){}}}
@@ -205,7 +215,7 @@ sndBtn.addEventListener('click',()=>{audio();setMute(!muted);cv.focus()});
 
 // ---------- input ----------
 const KM={ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'j',KeyZ:'j',KeyK:'j',KeyX:'s',KeyJ:'s',ControlLeft:'s',ControlRight:'s',ShiftLeft:'s'};
-addEventListener('keydown',e=>{audio();if(state==='title'&&!e.repeat&&(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='ArrowRight'||e.code==='KeyD')){selLvl=Math.max(1,Math.min(maxLvl,selLvl+(e.code==='ArrowLeft'||e.code==='KeyA'?-1:1)));SFX.comb()}const m=KM[e.code];if(m){KI[m]=1;e.preventDefault()}if(e.code==='Enter')startTap=true;if(e.code==='KeyP'||e.code==='Escape'){if(state==='play'){state='pause'}else if(state==='pause')state='play'}if(e.code==='KeyM')setMusic(!musicOn);if(e.code==='KeyF')toggleFs();if(e.code==='Escape'&&wrap.classList.contains('full')){wrap.classList.remove('full');syncFs()}});
+addEventListener('keydown',e=>{audio();if(state==='name'||e.target===nameIn){if(e.code==='Escape'){nameIn.value=lastName;finishName()}return}if(state==='title'&&!e.repeat&&(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='ArrowRight'||e.code==='KeyD')){selLvl=Math.max(1,Math.min(maxLvl,selLvl+(e.code==='ArrowLeft'||e.code==='KeyA'?-1:1)));SFX.comb()}const m=KM[e.code];if(m){KI[m]=1;e.preventDefault();if(m==='j'&&(state==='over'||state==='title'))startTap=true}if(e.code==='Enter')startTap=true;if(e.code==='KeyP'||e.code==='Escape'){if(state==='play'){state='pause'}else if(state==='pause')state='play'}if(e.code==='KeyM')setMusic(!musicOn);if(e.code==='KeyF')toggleFs();if(e.code==='Escape'&&wrap.classList.contains('full')){wrap.classList.remove('full');syncFs()}});
 addEventListener('keyup',e=>{const m=KM[e.code];if(m)KI[m]=0});
 addEventListener('blur',()=>{KI.l=KI.r=KI.j=KI.s=KI.d=0;if(state==='play')state='pause'});
 cv.addEventListener('pointerdown',e=>{audio();const r=cv.getBoundingClientRect();tapX=(e.clientX-r.left)/r.width*VW;startTap=true;cv.focus()});
@@ -390,6 +400,7 @@ function pollPad(){let g=null;try{const list=navigator.getGamepads?navigator.get
   if(ed(9)){if(state==='play')state='pause';else if(state==='pause')state='play';else startTap=true}
   if(state==='title'){if(ed(14)||(ax<-.6&&!gpPrev.axl)){selLvl=Math.max(1,selLvl-1);SFX.comb()}if(ed(15)||(ax>.6&&!gpPrev.axr)){selLvl=Math.min(maxLvl,selLvl+1);SFX.comb()}}
   if(ed(0)&&(state==='pause'))state='play';
+  if((ed(0)||ed(9))&&state==='name')finishName();
   if(b(0)||b(9))audio();
   gpPrev={};for(const i of[0,8,9,14,15])gpPrev[i]=b(i);gpPrev.axl=ax<-.6;gpPrev.axr=ax>.6}
 function step(){
@@ -402,7 +413,7 @@ function step(){
   if(state==='intro'){timer--;if(timer<=0||(timer<80&&(jE||tap)))state='play';camTarget();return}
   if(state==='pause'){if(tap)state='play';return}
   if(state==='play')updPlay(jE);
-  else if(state==='dead'){if(!p.gone){p.vy+=.45;p.y+=p.vy;p.x+=p.vx}timer--;if(timer<=0){if(lives<=0){state='over';timer=60;if(score>best){best=score;try{localStorage.setItem('favo-fundo-best',best)}catch(e){}}}else respawn()}}
+  else if(state==='dead'){if(!p.gone){p.vy+=.45;p.y+=p.vy;p.x+=p.vx}timer--;if(timer<=0){if(lives<=0){state='over';timer=60;myRank=-1;if(score>best){best=score;try{localStorage.setItem('favo-fundo-best',best)}catch(e){}}if(qualifies(score))askName()}else respawn()}}
   else if(state==='clear'){timer--;if(timer<=0){lvl++;load(lvl);state='intro';timer=110}}
   else if(state==='over'){timer--;if(timer<=0&&(tap||jE)){state='title';load(1)}}
   if(state==='play'||state==='clear'){camTarget();cam.x+=(cam.tx-cam.x)*.12;cam.y+=(cam.ty-cam.y)*.1}
@@ -636,7 +647,12 @@ function hud(){
   const b=L.boss;if(b&&L.bossOn&&b.st!=='gone'){spr('uiBar',VW/2,74);const bx0=VW/2-92,bw=224,gr=ctx.createLinearGradient(0,62,0,76);gr.addColorStop(0,b.hp<b.max/2?'#ff7a5a':'#ffd35a');gr.addColorStop(1,b.hp<b.max/2?'#c0302a':'#d97a06');ctx.fillStyle=gr;ctx.fillRect(bx0,63,bw*b.hp/b.max,12);txt(b.name,VW/2+20,48,15,'#ffd9a0','center')}
   if(power>0){spr('sun',22,56,{s:.4,rot:tick*.05});ctx.fillStyle='#0006';ctx.fillRect(36,52,80,8);ctx.fillStyle='#ffb627';ctx.fillRect(36,52,80*power/660,8)}
 }
-function drawTitle(){if(BG.title){const z=1.04+Math.sin(tick*.004)*.02,w=VW*z,h=VH*z;ctx.drawImage(BG.title,(VW-w)/2,(VH-h)/2,w,h)}else overlay(.35);if(BG.logo){const lw=300,lh=lw*BG.logo.height/BG.logo.width;ctx.drawImage(BG.logo,VW/2-lw/2+30,14+Math.sin(tick*.04)*3,lw,lh)}else txt('Favo Fundo',VW/2,90,64,'#ffb627','center');const tn=TNAME[theme(selLvl)]+(selLvl%3===0?' · chefão':'');ctx.fillStyle='rgba(30,14,2,.6)';ctx.fillRect(VW/2-150,252,300,52);if(selLvl>1)txt('◀',VW/2-128,278,26,'#ffb627','center');if(selLvl<maxLvl)txt('▶',VW/2+128,278,26,'#ffb627','center');txt('Fase '+selLvl,VW/2,270,24,'#fff','center');txt(tn,VW/2,292,13,'#ffe0a0','center');if(Math.floor(tick/35)%2===0||tick<60)txt(gpName?'Aperte A para começar':'Enter, Espaço ou toque no meio para começar',VW/2,322,16,'#fff','center');if(best)txt('Recorde: '+best,VW/2,344,13,'#ffe9b8','center');}
+function drawTitle(){if(BG.title){const z=1.04+Math.sin(tick*.004)*.02,w=VW*z,h=VH*z;ctx.drawImage(BG.title,(VW-w)/2,(VH-h)/2,w,h)}else overlay(.35);if(BG.logo){const lw=300,lh=lw*BG.logo.height/BG.logo.width;ctx.drawImage(BG.logo,VW/2-lw/2+30,14+Math.sin(tick*.04)*3,lw,lh)}else txt('Favo Fundo',VW/2,90,64,'#ffb627','center');const tn=TNAME[theme(selLvl)]+(selLvl%3===0?' · chefão':'');ctx.fillStyle='rgba(30,14,2,.6)';ctx.fillRect(VW/2-150,252,300,52);if(selLvl>1)txt('◀',VW/2-128,278,26,'#ffb627','center');if(selLvl<maxLvl)txt('▶',VW/2+128,278,26,'#ffb627','center');txt('Fase '+selLvl,VW/2,270,24,'#fff','center');txt(tn,VW/2,292,13,'#ffe0a0','center');if(Math.floor(tick/35)%2===0||tick<60)txt(gpName?'Aperte A para começar':'Enter, Espaço ou toque no meio para começar',VW/2,322,16,'#fff','center');if(scores.length)txt('Recorde: '+scores[0].s+' · '+scores[0].n,VW/2,344,13,'#ffe9b8','center');}
+function drawBoard(){spr('banOver',VW/2,44,{s:.62});txt('Pontos: '+score,VW/2,92,18,'#fff','center');
+  const x0=VW/2-170,y0=112,rh=19;ctx.fillStyle='rgba(30,14,2,.75)';ctx.fillRect(x0-12,y0-6,364,rh*Math.max(1,scores.length)+30);ctx.strokeStyle='#6b4318';ctx.lineWidth=2;ctx.strokeRect(x0-12,y0-6,364,rh*Math.max(1,scores.length)+30);
+  txt('RECORDES',VW/2,y0+6,14,'#ffb627','center');
+  scores.forEach((e,i)=>{const y=y0+26+i*rh,me=i===myRank,c=me&&tick%40<28?'#ffd35a':me?'#fff':'#ffe9c8';if(me){ctx.fillStyle='rgba(255,182,39,.18)';ctx.fillRect(x0-6,y-9,352,rh-1)}txt((i+1)+'.',x0+14,y,14,c,'right');txt(e.n,x0+24,y,14,c);txt('fase '+(e.l||1),x0+250,y,12,'#c9a878','right');txt(String(e.s),x0+340,y,14,c,'right')});
+  if(timer<=0)txt('Espaço, A ou toque para recomeçar',VW/2,VH-18,15,'#ffe9b8','center')}
 function overlay(a){ctx.fillStyle=`rgba(25,12,3,${a})`;ctx.fillRect(0,0,VW,VH)}
 function draw(){
   ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -653,7 +669,7 @@ function draw(){
   if(state==='intro'){overlay(.45);txt('Fase '+lvl,VW/2,VH/2-26,48,'#ffb627','center');txt(TNAME[L.th]+(L.th<2?' · '+skyNow().lbl:''),VW/2,VH/2+20,22,'#fff','center')}
   if(state==='pause'){overlay(.5);spr('uiPanel',VW/2,VH/2+8,{s:1.25});txt('Pausa',VW/2,VH/2-10,48,'#ffb627','center');txt('P ou Start para continuar',VW/2,VH/2+34,16,'#fff','center')}
   if(state==='clear'&&timer<110){spr('banWin',VW/2,VH/2-34,{s:.9+Math.min(.1,(110-timer)*.01)});txt(levelHoney+' favos nesta fase · +1000',VW/2,VH/2+14,18,'#fff','center')}
-  if(state==='over'){overlay(.6);spr('banOver',VW/2,VH/2-44);txt('Pontos: '+score+'   ·   Recorde: '+best,VW/2,VH/2+10,20,'#fff','center');if(timer<=0)txt('Espaço ou toque para recomeçar',VW/2,VH/2+48,18,'#ffe9b8','center')}
+  if(state==='over'||state==='name'){overlay(.62);if(state==='name'){spr('banOver',VW/2,70,{s:.8});txt('Pontos: '+score,VW/2,128,22,'#fff','center')}else drawBoard()}
 }
 
 // ---------- loop & boot ----------
@@ -664,7 +680,7 @@ Promise.all(['bg_hive','bg_cave1','bg_cave2','title','logo','sky_mid','sky_near'
 Promise.all([fetch('atlas.json').then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='atlas.webp'}),document.fonts?document.fonts.load("20px 'Lilita One'").catch(()=>0):0])
 .then(([a,i])=>{AT=a;IMG=i;load(1);state='title';cv.focus()})
 .catch(()=>{loadErr='Não consegui carregar os sprites.'});
-window.__game={get maxLvl(){return maxLvl},get lvl(){return lvl},set lvl(v){lvl=v},get energy(){return energy},hurt:(d)=>hurt(d),get state(){return state},get p(){return p},get L(){return L},K,newGame,load};
+window.__game={setScore:v=>{score=v;lives=1},get scores(){return scores},get maxLvl(){return maxLvl},get lvl(){return lvl},set lvl(v){lvl=v},get energy(){return energy},hurt:(d)=>hurt(d),get state(){return state},get p(){return p},get L(){return L},K,newGame,load};
 }
 </script>
 </body>
