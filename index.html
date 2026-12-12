@@ -69,7 +69,7 @@ section{padding:80px 0}
 .ctl ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .ctl li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--mute);font-size:15px}
 kbd{font:800 13px Nunito,sans-serif;background:var(--wax);border:1px solid #6b4318;border-bottom-width:3px;border-radius:6px;padding:2px 8px;color:#ffd98a;white-space:nowrap}
-.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
 .os{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px}
 .os h3{font-size:30px;color:var(--honey)}
 .os .opts{display:grid;gap:12px;margin-top:16px}
@@ -101,7 +101,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p>Um urso, um lançador de orbes de sol e um monte de vespas entre ele e o mel.</p>
     <div class="ctas">
       <a class="btn primary" href="jogar/">▶ Jogar no navegador</a>
-      <a class="btn ghost" href="#baixar">⬇ Baixar para Windows e Linux</a>
+      <a class="btn ghost" href="#baixar">⬇ Baixar para Windows, Linux e Android</a>
     </div>
   </div>
 </header>
@@ -170,7 +170,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <section id="baixar"><div class="wrap">
   <h2>Baixar</h2>
-  <p class="lead">A versão de desktop roda sem internet e abre em janela própria. <kbd>F11</kbd> alterna a tela cheia. Seu progresso fica salvo no computador.</p>
+  <p class="lead">As versões instaláveis rodam sem internet. No computador, <kbd>F11</kbd> alterna a tela cheia. Seu progresso e seus recordes ficam salvos no aparelho.</p>
   <div class="dl">
     <div class="os"><h3>Windows</h3><div class="opts">
       <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-Setup.exe"><span>Instalador<br><small>Cria atalho no menu Iniciar</small></span><span class="go">Baixar .exe</span></a>
@@ -180,6 +180,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-x86_64.AppImage"><span>AppImage<br><small>Qualquer distribuição</small></span><span class="go">Baixar</span></a>
       <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-amd64.deb"><span>Pacote .deb<br><small>Debian, Ubuntu, Mint</small></span><span class="go">Baixar</span></a>
     </div><p class="note">AppImage: dê permissão e abra com <code>chmod +x FavoFundo-linux-x86_64.AppImage</code> e depois <code>./FavoFundo-linux-x86_64.AppImage</code>.</p></div>
+    <div class="os"><h3>Android</h3><div class="opts">
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo.apk"><span>APK<br><small>Android 7 ou mais novo, abre deitado e em tela cheia</small></span><span class="go">Baixar .apk</span></a>
+    </div><p class="note">Ao abrir o arquivo, o Android pede para <b>permitir instalar apps desta origem</b> (o navegador ou o gerenciador de arquivos). Permita e toque em <b>Instalar</b>. Controle de Xbox por Bluetooth também funciona.</p></div>
   </div>
   <p class="lead">Todas as versões ficam em <a href="https://github.com/lucaschf/favo-fundo/releases">github.com/lucaschf/favo-fundo/releases</a>.</p>
 </div></section>

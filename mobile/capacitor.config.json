@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.lucaschf.favofundo",
+  "appName": "Favo Fundo",
+  "webDir": "www",
+  "android": {
+    "appendUserAgent": "FavoFundoApp",
+    "backgroundColor": "#22140a"
+  },
+  "server": { "androidScheme": "https" }
+}

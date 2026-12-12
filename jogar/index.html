@@ -30,7 +30,7 @@ kbd{font:800 12px Nunito,sans-serif;background:#3d2410;border:1px solid #6b4318;
 #pad button{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;border:2px solid #fff5;background:#0006;color:#fff;font:400 24px 'Lilita One',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad button{background:center/100% no-repeat;border:0;opacity:.85}#pad button.on{opacity:1;transform:scale(.92)}#pad #bl{background-image:url(btn_l.webp)}#pad #br{background-image:url(btn_r.webp)}#pad #bd{background-image:url(btn_d.webp)}#pad #bs{background-image:url(btn_s.webp)}#pad #bj{background-image:url(btn_j.webp)}
 #bl{left:calc(48px + env(safe-area-inset-left))}#br{left:calc(124px + env(safe-area-inset-left))}#bd{left:calc(200px + env(safe-area-inset-left))}#bj{right:calc(48px + env(safe-area-inset-right))}#bs{right:calc(124px + env(safe-area-inset-right))}
-body.app{justify-content:center;height:100vh;overflow:hidden}body.app header,body.app #keys{display:none}body.app #wrap{width:min(100vw,100vh*16/9);border-radius:0;box-shadow:none}
+body.app{justify-content:center;height:100vh;overflow:hidden}body.app header,body.app #keys,body.app #fs{display:none}body.app #wrap{width:min(100vw,100vh*16/9);border-radius:0;box-shadow:none}
 @media (pointer:coarse){#pad{display:block}#keys .k{display:none}header{padding:6px 12px}h1{font-size:28px}header p{display:none}#wrap{width:min(100vw - 8px,(100dvh - 60px)*16/9)}}
 </style>
 </head>
@@ -40,7 +40,7 @@ body.app{justify-content:center;height:100vh;overflow:hidden}body.app header,bod
 <form id="nameBox" autocomplete="off"><label for="nameIn">Novo recorde! Seu nome:</label><div class="row"><input id="nameIn" maxlength="12" enterkeyhint="done" spellcheck="false"><button type="submit">Salvar</button></div></form>
 <div id="pad"><button id="bl" data-k="l" aria-label="Esquerda"></button><button id="br" data-k="r" aria-label="Direita"></button><button id="bd" data-k="d" aria-label="Abaixar"></button><button id="bs" data-k="s" aria-label="Atirar"></button><button id="bj" data-k="j" aria-label="Pular"></button></div></div>
 <div id="keys"><span class="k"><kbd>←</kbd> <kbd>→</kbd> andar</span><span class="k"><kbd>Espaço</kbd> ou <kbd>↑</kbd> pular</span><span class="k"><kbd>↓</kbd> abaixar</span><span class="k"><kbd>X</kbd> ou <kbd>J</kbd> atirar</span><span class="k"><kbd>P</kbd> pausa</span><span class="k"><kbd>F</kbd> tela cheia</span><span class="k"><kbd>M</kbd> música</span><span class="k">🎮 controle de Xbox: A pula, X atira, Start pausa</span><span id="btns"><button id="mus" type="button">Música: ligada</button><button id="snd" type="button">Som: ligado</button></span></div>
-<script>if(/Electron/.test(navigator.userAgent))document.body.classList.add('app')</script>
+<script>if(/Electron|FavoFundoApp/.test(navigator.userAgent))document.body.classList.add('app')</script>
 <script>
 {
 const VW=640,VH=360,T=32,STEP=1000/60;

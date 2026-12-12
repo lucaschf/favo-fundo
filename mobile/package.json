@@ -1,0 +1,17 @@
+{
+  "name": "favo-fundo-mobile",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Favo Fundo para Android (Capacitor)",
+  "scripts": {
+    "prepare-game": "node copy-game.js",
+    "sync": "npm run prepare-game && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.0"
+  }
+}
