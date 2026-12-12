@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Favo Fundo</title>
 <meta name="claude:search" content="Jogo de plataforma 2D em que um urso com um lançador de orbes de sol pula entre ilhas flutuantes de terra e musgo, junta favos de mel e cristais, derrota vespas, larvas, besouros e mariposas, enfrenta chefões como a Rainha Vespa e a Larva Gigante e usa plataformas móveis e alavancas. Passa pelo céu, por uma caverna e por dentro de uma colmeia. Lembra os jogos de plataforma de celular dos anos 2000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,9 +27,9 @@ kbd{font:800 12px Nunito,sans-serif;background:#3d2410;border:1px solid #6b4318;
 #wrap:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;display:flex;align-items:center;justify-content:center}
 #wrap:fullscreen canvas{width:min(100vw,100vh*16/9);height:auto;aspect-ratio:16/9}
 #pad{display:none}
-#pad button{position:absolute;bottom:14px;width:68px;height:68px;border-radius:50%;border:2px solid #fff5;background:#0006;color:#fff;font:400 24px 'Lilita One',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pad button{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;border:2px solid #fff5;background:#0006;color:#fff;font:400 24px 'Lilita One',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad button{background:center/100% no-repeat;border:0;opacity:.85}#pad button.on{opacity:1;transform:scale(.92)}#pad #bl{background-image:url(btn_l.webp)}#pad #br{background-image:url(btn_r.webp)}#pad #bd{background-image:url(btn_d.webp)}#pad #bs{background-image:url(btn_s.webp)}#pad #bj{background-image:url(btn_j.webp)}
-#bl{left:14px}#br{left:92px}#bd{left:170px}#bj{right:14px}#bs{right:92px}
+#bl{left:calc(48px + env(safe-area-inset-left))}#br{left:calc(124px + env(safe-area-inset-left))}#bd{left:calc(200px + env(safe-area-inset-left))}#bj{right:calc(48px + env(safe-area-inset-right))}#bs{right:calc(124px + env(safe-area-inset-right))}
 @media (pointer:coarse){#pad{display:block}#keys .k{display:none}header{padding:6px 12px}h1{font-size:28px}header p{display:none}#wrap{width:min(100vw - 8px,(100dvh - 60px)*16/9)}}
 </style>
 </head>
