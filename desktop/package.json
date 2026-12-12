@@ -1,0 +1,65 @@
+{
+  "name": "favo-fundo",
+  "productName": "Favo Fundo",
+  "version": "1.0.0",
+  "description": "Jogo de plataforma 2D: um urso, um lançador de orbes de sol e muitas vespas entre ele e o mel.",
+  "author": "lucaschf",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "prepare-game": "node copy-game.js",
+    "start": "npm run prepare-game && electron .",
+    "dist:linux": "npm run prepare-game && electron-builder --linux AppImage deb",
+    "dist:win": "npm run prepare-game && electron-builder --win nsis portable",
+    "dist:win-zip": "npm run prepare-game && electron-builder --win zip -c.win.signAndEditExecutable=false"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.lucaschf.favofundo",
+    "productName": "Favo Fundo",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "game/**/*"
+    ],
+    "artifactName": "FavoFundo-${version}-${os}-${arch}.${ext}",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "maintainer": "lucaschf",
+      "artifactName": "FavoFundo-linux-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "FavoFundo-Setup.${ext}",
+      "shortcutName": "Favo Fundo"
+    },
+    "portable": {
+      "artifactName": "FavoFundo-Portatil.${ext}"
+    },
+    "publish": null
+  },
+  "homepage": "https://lucaschf.github.io/favo-fundo/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucaschf/favo-fundo.git"
+  }
+}

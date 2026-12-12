@@ -1,22 +1,41 @@
 # Favo Fundo
 
-Jogo de plataforma 2D no navegador: um urso com um lançador de orbes de sol atravessa ilhas flutuantes, cavernas e o interior de uma colmeia, junta favos de mel e enfrenta vespas, larvas, besouros e três chefões.
+Jogo de plataforma 2D: um urso com um lançador de orbes de sol atravessa ilhas flutuantes, cavernas e o interior de uma colmeia, junta favos de mel e enfrenta vespas, larvas, besouros e três chefões.
 
-## Jogar
+- **Página do jogo:** https://lucaschf.github.io/favo-fundo/
+- **Jogar no navegador:** https://lucaschf.github.io/favo-fundo/jogar/
+- **Windows e Linux:** [Releases](https://github.com/lucaschf/favo-fundo/releases)
 
-Abra `index.html` por um servidor (por exemplo, GitHub Pages). Abrir o arquivo direto do disco não funciona, porque o jogo carrega as imagens com `fetch`.
+## Estrutura
+
+| Pasta | O que tem |
+|---|---|
+| `index.html`, `assets/` | Página de apresentação |
+| `jogar/` | O jogo (HTML, sprites, fontes) |
+| `desktop/` | App de desktop com Electron, que empacota a pasta `jogar/` |
+| `.github/workflows/release.yml` | Gera os instaladores de Windows e Linux a cada tag `v*` |
+
+## Rodar localmente
+
+O jogo carrega as imagens com `fetch`, então precisa de um servidor:
 
 ```bash
 python3 -m http.server 8000
 ```
 
+## App de desktop
+
+```bash
+cd desktop
+npm install
+npm start
+```
+
+Para gerar os pacotes: `npm run dist:linux` (AppImage e .deb) e `npm run dist:win` (instalador e portátil; no Linux exige wine). Para publicar uma versão nova, crie uma tag `vX.Y.Z` e envie: o GitHub Actions monta os arquivos e cria a release.
+
 ## Controles
 
-- ← → andar, ↓ abaixar
-- Espaço ou ↑ pular
-- X ou J atirar
-- P pausa, F tela cheia, M música, N pula a fase
+- ← → andar, ↓ abaixar, Espaço ou ↑ pular, X ou J atirar
+- P pausa, F tela cheia (F11 no app), M música
+- Controle de Xbox: analógico ou direcional anda (para baixo agacha), A pula, X/B/RT atira, Start pausa
 - No celular aparecem botões na tela
-- Controle de Xbox: analógico ou direcional anda (para baixo agacha), A pula, X/B/RT atira, Start pausa, View pula a fase
-
-Na tela inicial, ← → escolhem a fase. No link, `#fase-7` começa na fase 7 e `#hora-12` fixa o céu ao meio-dia.
