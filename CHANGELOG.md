@@ -2,6 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.17] - 2026-12-13
+
+- A alavanca fica em cima da ilha, e não mais pendurada na beirada.
+- A alavanca não nasce colada em portões, baús, pilares de mel, bandeiras, cogumelos de pulo ou gêiseres.
+
 ## [1.0.16] - 2026-12-13
 
 - Gêiser de mel com erupção desenhada quadro a quadro: borbulha, jorra com coroa de respingos, desaba em gotas e deixa uma poça.

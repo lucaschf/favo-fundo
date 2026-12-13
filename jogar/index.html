@@ -108,7 +108,7 @@ function gen(n){
       else if(kind==='mover'){gap=ri(6,8);L.plats.push({k:'mov',x0:end*T+4,x1:(end+gap)*T-100,x:end*T+4,y:y*T,w:96,t:0,sp:.012+R()*.006,on:true});for(let k=2;k<gap-1;k+=2)comb(end+k,y-2);if(n>=2&&ch(.4))L.wasps.push(mkWasp(n,R,(end+gap/2)*T,(y-4)*T))}
       else if(kind==='lift'){ny=Math.max(4,y-ri(4,5));gap=4;L.plats.push({k:'lift',x:end*T+16,y0:y*T,y1:ny*T,y:y*T,w:96,t:0,sp:.011+R()*.004,on:true});comb(end+2,ny-1);comb(end+2,ny+1)}
       else if(kind==='crumble'){gap=11;L.plats.push({k:'crum',x:(end+3)*T,y:y*T,oy:y*T,w:40,st:0,t:0,vy:0});L.plats.push({k:'crum',x:(end+7)*T,y:y*T-T,oy:y*T-T,w:40,st:0,t:0,vy:0});comb(end+3,y-2);comb(end+7,y-3);if(n>=3&&ch(.5))L.foes.push(mkFoe('moth',(end+6)*T,(y-4)*T,R))}
-      else{gap=8;const id=++swId;L.sws.push({x:(end-1)*T+16,y:y*T,on:false,id,touch:false});
+      else{gap=8;const id=++swId;L.sws.push({x:(end-2)*T+16,y:y*T,on:false,id,touch:false});
         if(ch(.5))L.plats.push({k:'ghost',x:(end+2)*T,y:y*T,w:96,sw:id,on:false});
         else L.plats.push({k:'mov',x0:end*T+4,x1:(end+gap)*T-100,x:end*T+4,y:y*T,w:96,t:0,sp:.013,on:false,sw:id});
         comb(end+3,y-2);comb(end+4,y-2);comb(end+5,y-2)}
@@ -162,6 +162,7 @@ function gen(n){
     L.portal={x:(fx+6)*T,y:fy*T};comb(fx+1,fy-1);comb(fx+2,fy-1);comb(fx+3,fy-1);MW=fx+12;
   }
   L.g=g.map(r=>r.slice(0,MW));L.W=MW;L.H=H;L.th=theme(n);
+  for(const w of L.sws){const busy=()=>[...L.gates,...L.pil,...L.chk,...L.mush,...L.items.filter(o=>o.k==='chest'),...L.haz.filter(z=>z.k==='gey')].some(o=>Math.abs(o.x-w.x)<40&&Math.abs(o.y-w.y)<40);for(let k=0;k<3&&busy();k++)w.x-=T}
   L.haz=L.haz.filter(z=>z.k!=='gey'||!L.mush.some(m=>Math.abs(m.x-z.x)<56&&Math.abs(m.y-z.y)<40));
   {const occ=[...L.gates.map(o=>[o.x,46]),...L.pil.map(o=>[o.x,36]),...L.chk.map(o=>[o.x,30]),...L.sws.map(o=>[o.x,30]),...L.items.filter(o=>o.k==='chest').map(o=>[o.x,36]),...L.mush.map(o=>[o.x,30]),...L.haz.filter(o=>o.k!=='log'&&o.k!=='stalc').map(o=>[o.x!=null?o.x:(o.x0+o.x1)/2,o.k==='saw'?Math.abs(o.x1-o.x0)/2+24:40]),[L.portal.x,50]];
    L.deco=L.deco.filter(d=>!occ.some(([x,r])=>Math.abs(d.x-x)<r+14))}
