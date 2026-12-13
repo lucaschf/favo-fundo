@@ -687,7 +687,7 @@ Promise.all(['bg_hive','bg_cave1','bg_cave2','title','logo','sky_mid','sky_near'
 Promise.all([fetch('atlas.json').then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='atlas.webp'}),document.fonts?document.fonts.load("20px 'Lilita One'").catch(()=>0):0])
 .then(([a,i])=>{AT=a;IMG=i;load(1);state='title';cv.focus()})
 .catch(()=>{loadErr='Não consegui carregar os sprites.'});
-window.__game={setScore:v=>{score=v;lives=1},get scores(){return scores},get maxLvl(){return maxLvl},get lvl(){return lvl},set lvl(v){lvl=v},get energy(){return energy},hurt:(d)=>hurt(d),get state(){return state},get p(){return p},get L(){return L},K,newGame,load};
+window.__game={set energy(v){energy=v},setScore:v=>{score=v;lives=1},get scores(){return scores},get maxLvl(){return maxLvl},get lvl(){return lvl},set lvl(v){lvl=v},get energy(){return energy},hurt:(d)=>hurt(d),get state(){return state},get p(){return p},get L(){return L},K,newGame,load};
 }
 </script>
 </body>
