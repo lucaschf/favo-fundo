@@ -36,6 +36,6 @@ Para gerar os pacotes: `npm run dist:linux` (AppImage e .deb) e `npm run dist:wi
 ## Controles
 
 - ← → andar, ↓ abaixar, Espaço ou ↑ pular, X ou J atirar
-- P pausa, F tela cheia (F11 no app), M música
+- P ou Esc abre o menu (música, efeitos, tela cheia), F tela cheia (F11 no app), M música
 - Controle de Xbox: analógico ou direcional anda (para baixo agacha), A pula, X/B/RT atira, Start pausa
 - No celular aparecem botões na tela
