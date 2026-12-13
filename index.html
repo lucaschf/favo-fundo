@@ -87,113 +87,141 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
 @media (max-width:900px){.areas,.controls{grid-template-columns:minmax(0,1fr)}.bosses,.grid2,.dl{grid-template-columns:minmax(0,1fr)}nav .links{display:none}section{padding:60px 0}}
 @media (max-width:560px){.energy{flex-direction:column;text-align:center}}
+nav .lang{margin-left:14px;background:none;border:2px solid var(--line);color:var(--ink);font:800 13px Nunito,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer;flex:none}nav .lang:hover{border-color:var(--honey);color:var(--honey)}
+@media (max-width:900px){nav .lang{margin-left:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="assets/i-head.webp" alt="">Favo Fundo</a>
-  <div class="links"><a href="#mundo">Mundo</a><a href="#chefoes">Chefões</a><a href="#recursos">Recursos</a><a href="#controles">Controles</a><a href="#baixar">Baixar</a></div>
+  <div class="links"><a href="#mundo" data-en="World">Mundo</a><a href="#chefoes" data-en="Bosses">Chefões</a><a href="#recursos" data-en="Features">Recursos</a><a href="#controles" data-en="Controls">Controles</a><a href="#baixar" data-en="Download">Baixar</a></div>
+<button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
 </div></nav>
 
 <header class="hero">
   <div class="wrap">
     <img class="logo" src="assets/logo.webp" alt="Favo Fundo">
-    <p>Um urso, um lançador de orbes de sol e um monte de vespas entre ele e o mel.</p>
+    <p data-en="A bear, a sun-orb blaster and a whole lot of wasps between him and the honey.">Um urso, um lançador de orbes de sol e um monte de vespas entre ele e o mel.</p>
     <div class="ctas">
-      <a class="btn primary" href="jogar/">▶ Jogar no navegador</a>
-      <a class="btn ghost" href="#baixar">⬇ Baixar para Windows, Linux e Android</a>
+      <a class="btn primary" href="jogar/" data-en="▶ Play in your browser">▶ Jogar no navegador</a>
+      <a class="btn ghost" href="#baixar" data-en="⬇ Download for Windows, Linux and Android">⬇ Baixar para Windows, Linux e Android</a>
     </div>
   </div>
 </header>
 
 <section id="mundo"><div class="wrap">
-  <h2>Do céu ao fundo da colmeia</h2>
-  <p class="lead">Pule entre ilhas flutuantes, desça por cavernas escuras e entre na colmeia. Cada fase é gerada com plataformas que andam, elevadores, blocos que desmoronam, alavancas e portões trancados.</p>
+  <h2 data-en="From the sky to the bottom of the hive">Do céu ao fundo da colmeia</h2>
+  <p class="lead" data-en="Jump across floating islands, go down through dark caves and into the hive. Every level is generated with moving platforms, lifts, crumbling blocks, levers and locked gates.">Pule entre ilhas flutuantes, desça por cavernas escuras e entre na colmeia. Cada fase é gerada com plataformas que andam, elevadores, blocos que desmoronam, alavancas e portões trancados.</p>
   <div class="areas">
-    <article class="card"><img src="assets/shot-ceu.jpg" alt="Urso entre ilhas flutuantes de dia" loading="lazy"><div class="txt"><h3>Ilhas do céu</h3><p>O céu segue o relógio de verdade: sol forte ao meio-dia, pôr do sol laranja e noite com lua e vaga-lumes.</p></div></article>
-    <article class="card"><img src="assets/shot-caverna.jpg" alt="Urso na caverna com cristais" loading="lazy"><div class="txt"><h3>Caverna</h3><p>Cogumelos e cristais brilhando, aranhas penduradas, estalactites que caem e gêiseres de mel.</p></div></article>
-    <article class="card"><img src="assets/shot-colmeia.jpg" alt="Urso dentro da colmeia" loading="lazy"><div class="txt"><h3>Dentro da colmeia</h3><p>Ilhas de cera escorrendo mel, poças grudentas, gotas que caem do teto e golens de cera.</p></div></article>
+    <article class="card"><img src="assets/shot-ceu.jpg" alt="Urso entre ilhas flutuantes de dia" data-en-alt="Bear among floating islands by day" loading="lazy"><div class="txt"><h3 data-en="Sky islands">Ilhas do céu</h3><p data-en="The sky follows your real clock: bright sun at noon, an orange sunset and nights with the moon and fireflies.">O céu segue o relógio de verdade: sol forte ao meio-dia, pôr do sol laranja e noite com lua e vaga-lumes.</p></div></article>
+    <article class="card"><img src="assets/shot-caverna.jpg" alt="Urso na caverna com cristais" data-en-alt="Bear in the cave with crystals" loading="lazy"><div class="txt"><h3 data-en="Cave">Caverna</h3><p data-en="Glowing mushrooms and crystals, hanging spiders, falling stalactites and honey geysers.">Cogumelos e cristais brilhando, aranhas penduradas, estalactites que caem e gêiseres de mel.</p></div></article>
+    <article class="card"><img src="assets/shot-colmeia.jpg" alt="Urso dentro da colmeia" data-en-alt="Bear inside the hive" loading="lazy"><div class="txt"><h3 data-en="Inside the hive">Dentro da colmeia</h3><p data-en="Wax islands dripping honey, sticky puddles, drops falling from the ceiling and wax golems.">Ilhas de cera escorrendo mel, poças grudentas, gotas que caem do teto e golens de cera.</p></div></article>
   </div>
 </div></section>
 
 <section id="chefoes" class="band"><div class="wrap">
-  <h2>Três chefões</h2>
-  <p class="lead">A cada três fases, uma arena. A placa de saída só destrava quando o chefão cai.</p>
+  <h2 data-en="Three bosses">Três chefões</h2>
+  <p class="lead" data-en="Every third level is an arena. The exit sign only unlocks when the boss goes down.">A cada três fases, uma arena. A placa de saída só destrava quando o chefão cai.</p>
   <div class="bosses">
-    <div class="shots"><img src="assets/shot-chefao.jpg" alt="Luta contra a Rainha Vespa" loading="lazy"><img src="assets/shot-besouro.jpg" alt="Luta contra o Rei Besouro" loading="lazy"></div>
+    <div class="shots"><img src="assets/shot-chefao.jpg" alt="Luta contra a Rainha Vespa" data-en-alt="Fighting the Wasp Queen" loading="lazy"><img src="assets/shot-besouro.jpg" alt="Luta contra o Rei Besouro" data-en-alt="Fighting the Beetle King" loading="lazy"></div>
     <div class="blist">
-      <div class="boss"><img src="assets/i-qh0.webp" alt=""><div><b>Rainha Vespa</b><span>Leque de ferrões, rasantes avisados com “!” e vespas de reforço.</span></div></div>
-      <div class="boss"><img src="assets/i-g0.webp" alt=""><div><b>Larva Gigante</b><span>Avança correndo, fica tonta ao bater na parede e cospe mel em arco.</span></div></div>
-      <div class="boss"><img src="assets/i-rk0.webp" alt=""><div><b>Rei Besouro</b><span>Investida que o deixa de barriga pra cima, salto com onda de choque e pedras do teto.</span></div></div>
+      <div class="boss"><img src="assets/i-qh0.webp" alt=""><div><b data-en="Wasp Queen">Rainha Vespa</b><span data-en="Fans of stingers, dives warned by a “!” and backup wasps.">Leque de ferrões, rasantes avisados com “!” e vespas de reforço.</span></div></div>
+      <div class="boss"><img src="assets/i-g0.webp" alt=""><div><b data-en="Giant Grub">Larva Gigante</b><span data-en="Charges at you, gets dizzy when it hits a wall and spits arcs of honey.">Avança correndo, fica tonta ao bater na parede e cospe mel em arco.</span></div></div>
+      <div class="boss"><img src="assets/i-rk0.webp" alt=""><div><b data-en="Beetle King">Rei Besouro</b><span data-en="A charge that leaves it belly-up, a jump with a shockwave and rocks from the ceiling.">Investida que o deixa de barriga pra cima, salto com onda de choque e pedras do teto.</span></div></div>
     </div>
   </div>
 </div></section>
 
 <section id="recursos"><div class="wrap">
-  <h2>Mel, energia e muito inimigo</h2>
-  <div class="energy"><img src="assets/i-orbFull.webp" alt=""><div><h3>A bolinha de energia</h3><p>Levar dano esvazia a bolinha; só quando ela zera você perde uma vida. Recupere nos pilares de mel, com potes de mel e juntando favos. Tiros de longe doem mais, mas não te empurram.</p></div></div>
+  <h2 data-en="Honey, energy and plenty of enemies">Mel, energia e muito inimigo</h2>
+  <div class="energy"><img src="assets/i-orbFull.webp" alt=""><div><h3 data-en="The energy orb">A bolinha de energia</h3><p data-en="Taking damage drains the orb; you only lose a life when it runs empty. Refill it at honey pillars, with honey jars and by collecting honeycombs. Ranged shots hurt more, but they don&#x27;t knock you back.">Levar dano esvazia a bolinha; só quando ela zera você perde uma vida. Recupere nos pilares de mel, com potes de mel e juntando favos. Tiros de longe doem mais, mas não te empurram.</p></div></div>
   <div class="grid2">
-    <div><h3>Itens</h3><div class="icons">
-      <div class="ic"><img src="assets/i-sun.webp" alt=""><b>Sol</b><span>Tiro triplo antes dos trechos difíceis</span></div>
-      <div class="ic"><img src="assets/i-jar.webp" alt=""><b>Pote de mel</b><span>+40% de energia</span></div>
-      <div class="ic"><img src="assets/i-bubble.webp" alt=""><b>Escudo de mel</b><span>Absorve um golpe</span></div>
-      <div class="ic"><img src="assets/i-magnet.webp" alt=""><b>Ímã</b><span>Puxa os favos</span></div>
-      <div class="ic"><img src="assets/i-boots.webp" alt=""><b>Botas aladas</b><span>Mais rápido, pulo mais alto</span></div>
-      <div class="ic"><img src="assets/i-coin.webp" alt=""><b>Moeda do urso</b><span>Vida extra</span></div>
-      <div class="ic"><img src="assets/i-key.webp" alt=""><b>Chave</b><span>Abre portões trancados</span></div>
-      <div class="ic"><img src="assets/i-chest1.webp" alt=""><b>Baú</b><span>Espalha favos</span></div>
+    <div><h3 data-en="Items">Itens</h3><div class="icons">
+      <div class="ic"><img src="assets/i-sun.webp" alt=""><b data-en="Sun">Sol</b><span data-en="Triple shot before the hard parts">Tiro triplo antes dos trechos difíceis</span></div>
+      <div class="ic"><img src="assets/i-jar.webp" alt=""><b data-en="Honey jar">Pote de mel</b><span data-en="+40% energy">+40% de energia</span></div>
+      <div class="ic"><img src="assets/i-bubble.webp" alt=""><b data-en="Honey shield">Escudo de mel</b><span data-en="Absorbs one hit">Absorve um golpe</span></div>
+      <div class="ic"><img src="assets/i-magnet.webp" alt=""><b data-en="Magnet">Ímã</b><span data-en="Pulls in honeycombs">Puxa os favos</span></div>
+      <div class="ic"><img src="assets/i-boots.webp" alt=""><b data-en="Winged boots">Botas aladas</b><span data-en="Faster, with higher jumps">Mais rápido, pulo mais alto</span></div>
+      <div class="ic"><img src="assets/i-coin.webp" alt=""><b data-en="Bear coin">Moeda do urso</b><span data-en="Extra life">Vida extra</span></div>
+      <div class="ic"><img src="assets/i-key.webp" alt=""><b data-en="Key">Chave</b><span data-en="Opens locked gates">Abre portões trancados</span></div>
+      <div class="ic"><img src="assets/i-chest1.webp" alt=""><b data-en="Chest">Baú</b><span data-en="Scatters honeycombs">Espalha favos</span></div>
     </div></div>
-    <div><h3>Inimigos</h3><div class="icons">
-      <div class="ic"><img src="assets/i-wasp.webp" alt=""><b>Vespa</b><span>Patrulha, persegue ou atira ferrão</span></div>
-      <div class="ic"><img src="assets/i-larva0.webp" alt=""><b>Larva</b><span>Rasteja e cospe mel; abaixe pra acertar</span></div>
-      <div class="ic"><img src="assets/i-beet0.webp" alt=""><b>Besouro</b><span>Anda rápido e aguenta dois tiros</span></div>
-      <div class="ic"><img src="assets/i-moth0.webp" alt=""><b>Mariposa</b><span>Mergulha quando você passa</span></div>
-      <div class="ic"><img src="assets/i-spid0.webp" alt=""><b>Aranha</b><span>Desce pelo fio</span></div>
-      <div class="ic"><img src="assets/i-hedg0.webp" alt=""><b>Ouriço</b><span>Rola em você; não pule em cima</span></div>
-      <div class="ic"><img src="assets/i-sbee0.webp" alt=""><b>Abelha soldado</b><span>Bote e lança arremessada</span></div>
-      <div class="ic"><img src="assets/i-gol0.webp" alt=""><b>Golem de cera</b><span>Lento, forte, arremessa cera</span></div>
+    <div><h3 data-en="Enemies">Inimigos</h3><div class="icons">
+      <div class="ic"><img src="assets/i-wasp.webp" alt=""><b data-en="Wasp">Vespa</b><span data-en="Patrols, chases or shoots stingers">Patrulha, persegue ou atira ferrão</span></div>
+      <div class="ic"><img src="assets/i-larva0.webp" alt=""><b data-en="Grub">Larva</b><span data-en="Crawls and spits honey; crouch to hit it">Rasteja e cospe mel; abaixe pra acertar</span></div>
+      <div class="ic"><img src="assets/i-beet0.webp" alt=""><b data-en="Beetle">Besouro</b><span data-en="Fast, and takes two shots">Anda rápido e aguenta dois tiros</span></div>
+      <div class="ic"><img src="assets/i-moth0.webp" alt=""><b data-en="Moth">Mariposa</b><span data-en="Dives as you pass by">Mergulha quando você passa</span></div>
+      <div class="ic"><img src="assets/i-spid0.webp" alt=""><b data-en="Spider">Aranha</b><span data-en="Drops down on its thread">Desce pelo fio</span></div>
+      <div class="ic"><img src="assets/i-hedg0.webp" alt=""><b data-en="Hedgehog">Ouriço</b><span data-en="Rolls at you; don&#x27;t jump on it">Rola em você; não pule em cima</span></div>
+      <div class="ic"><img src="assets/i-sbee0.webp" alt=""><b data-en="Soldier bee">Abelha soldado</b><span data-en="Lunges and throws spears">Bote e lança arremessada</span></div>
+      <div class="ic"><img src="assets/i-gol0.webp" alt=""><b data-en="Wax golem">Golem de cera</b><span data-en="Slow, strong, throws wax">Lento, forte, arremessa cera</span></div>
     </div></div>
   </div>
 </div></section>
 
 <section id="controles" class="band"><div class="wrap">
-  <h2>Controles</h2>
+  <h2 data-en="Controls">Controles</h2>
   <div class="controls">
-    <div class="ctl"><h3>Teclado</h3><ul>
-      <li><kbd>←</kbd><kbd>→</kbd> andar</li><li><kbd>↓</kbd> abaixar</li><li><kbd>Espaço</kbd> ou <kbd>↑</kbd> pular</li><li><kbd>X</kbd> ou <kbd>J</kbd> atirar</li><li><kbd>P</kbd> pausa · <kbd>F</kbd> tela cheia · <kbd>M</kbd> música</li></ul></div>
-    <div class="ctl"><h3>Controle de Xbox</h3><ul>
-      <li><kbd>Analógico</kbd> ou <kbd>Direcional</kbd> andar e abaixar</li><li><kbd>A</kbd> pular</li><li><kbd>X</kbd> <kbd>B</kbd> <kbd>RT</kbd> atirar</li><li><kbd>Start</kbd> pausa</li><li>O controle vibra quando você leva dano</li></ul></div>
-    <div class="ctl"><h3>Celular</h3><ul>
-      <li>Botões na tela para andar, abaixar, atirar e pular</li><li>Toque no ⛶ para tela cheia</li><li>Funciona melhor com o celular deitado</li></ul></div>
+    <div class="ctl"><h3 data-en="Keyboard">Teclado</h3><ul>
+      <li data-en="&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; move"><kbd>←</kbd><kbd>→</kbd> andar</li><li data-en="&lt;kbd&gt;↓&lt;/kbd&gt; crouch"><kbd>↓</kbd> abaixar</li><li data-en="&lt;kbd&gt;Space&lt;/kbd&gt; or &lt;kbd&gt;↑&lt;/kbd&gt; jump"><kbd>Espaço</kbd> ou <kbd>↑</kbd> pular</li><li data-en="&lt;kbd&gt;X&lt;/kbd&gt; or &lt;kbd&gt;J&lt;/kbd&gt; shoot"><kbd>X</kbd> ou <kbd>J</kbd> atirar</li><li data-en="&lt;kbd&gt;P&lt;/kbd&gt; pause · &lt;kbd&gt;F&lt;/kbd&gt; fullscreen · &lt;kbd&gt;M&lt;/kbd&gt; music"><kbd>P</kbd> pausa · <kbd>F</kbd> tela cheia · <kbd>M</kbd> música</li></ul></div>
+    <div class="ctl"><h3 data-en="Xbox controller">Controle de Xbox</h3><ul>
+      <li data-en="&lt;kbd&gt;Stick&lt;/kbd&gt; or &lt;kbd&gt;D-pad&lt;/kbd&gt; move and crouch"><kbd>Analógico</kbd> ou <kbd>Direcional</kbd> andar e abaixar</li><li data-en="&lt;kbd&gt;A&lt;/kbd&gt; jump"><kbd>A</kbd> pular</li><li data-en="&lt;kbd&gt;X&lt;/kbd&gt; &lt;kbd&gt;B&lt;/kbd&gt; &lt;kbd&gt;RT&lt;/kbd&gt; shoot"><kbd>X</kbd> <kbd>B</kbd> <kbd>RT</kbd> atirar</li><li data-en="&lt;kbd&gt;Start&lt;/kbd&gt; pause"><kbd>Start</kbd> pausa</li><li data-en="The controller rumbles when you get hurt">O controle vibra quando você leva dano</li></ul></div>
+    <div class="ctl"><h3 data-en="Phone">Celular</h3><ul>
+      <li data-en="On-screen buttons to move, crouch, shoot and jump">Botões na tela para andar, abaixar, atirar e pular</li><li data-en="Tap ⛶ for fullscreen">Toque no ⛶ para tela cheia</li><li data-en="Works best with the phone in landscape">Funciona melhor com o celular deitado</li></ul></div>
   </div>
 </div></section>
 
 <section id="baixar"><div class="wrap">
-  <h2>Baixar</h2>
-  <p class="lead">As versões instaláveis rodam sem internet. No computador, <kbd>F11</kbd> alterna a tela cheia. Seu progresso e seus recordes ficam salvos no aparelho.</p>
+  <h2 data-en="Download">Baixar</h2>
+  <p class="lead" data-en="The installable versions run offline. On a computer, &lt;kbd&gt;F11&lt;/kbd&gt; toggles fullscreen. Your progress and high scores are saved on the device.">As versões instaláveis rodam sem internet. No computador, <kbd>F11</kbd> alterna a tela cheia. Seu progresso e seus recordes ficam salvos no aparelho.</p>
   <div class="dl">
     <div class="os"><h3>Windows</h3><div class="opts">
-      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-Setup.exe"><span>Instalador<br><small>Cria atalho no menu Iniciar</small></span><span class="go">Baixar .exe</span></a>
-      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-Portatil.exe"><span>Portátil<br><small>Abre direto, sem instalar</small></span><span class="go">Baixar .exe</span></a>
-    </div><p class="note">O app não tem assinatura digital, então o Windows pode mostrar “O Windows protegeu o computador”. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></div>
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-Setup.exe"><span data-en="Installer&lt;br&gt;&lt;small&gt;Adds a Start menu shortcut&lt;/small&gt;">Instalador<br><small>Cria atalho no menu Iniciar</small></span><span class="go" data-en="Download .exe">Baixar .exe</span></a>
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-Portatil.exe"><span data-en="Portable&lt;br&gt;&lt;small&gt;Runs directly, no install&lt;/small&gt;">Portátil<br><small>Abre direto, sem instalar</small></span><span class="go" data-en="Download .exe">Baixar .exe</span></a>
+    </div><p class="note" data-en="The app isn&#x27;t digitally signed, so Windows may show “Windows protected your PC”. Click &lt;b&gt;More info&lt;/b&gt; and then &lt;b&gt;Run anyway&lt;/b&gt;.">O app não tem assinatura digital, então o Windows pode mostrar “O Windows protegeu o computador”. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></div>
     <div class="os"><h3>Linux</h3><div class="opts">
-      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-x86_64.AppImage"><span>AppImage<br><small>Qualquer distribuição</small></span><span class="go">Baixar</span></a>
-      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-amd64.deb"><span>Pacote .deb<br><small>Debian, Ubuntu, Mint</small></span><span class="go">Baixar</span></a>
-    </div><p class="note">AppImage: dê permissão e abra com <code>chmod +x FavoFundo-linux-x86_64.AppImage</code> e depois <code>./FavoFundo-linux-x86_64.AppImage</code>.</p></div>
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-x86_64.AppImage"><span data-en="AppImage&lt;br&gt;&lt;small&gt;Any distribution&lt;/small&gt;">AppImage<br><small>Qualquer distribuição</small></span><span class="go" data-en="Download">Baixar</span></a>
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-amd64.deb"><span data-en=".deb package&lt;br&gt;&lt;small&gt;Debian, Ubuntu, Mint&lt;/small&gt;">Pacote .deb<br><small>Debian, Ubuntu, Mint</small></span><span class="go" data-en="Download">Baixar</span></a>
+    </div><p class="note" data-en="AppImage: make it executable and run it with &lt;code&gt;chmod +x FavoFundo-linux-x86_64.AppImage&lt;/code&gt; and then &lt;code&gt;./FavoFundo-linux-x86_64.AppImage&lt;/code&gt;.">AppImage: dê permissão e abra com <code>chmod +x FavoFundo-linux-x86_64.AppImage</code> e depois <code>./FavoFundo-linux-x86_64.AppImage</code>.</p></div>
     <div class="os"><h3>Android</h3><div class="opts">
-      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo.apk"><span>APK<br><small>Android 7 ou mais novo</small></span><span class="go">Baixar .apk</span></a>
-    </div><p class="note">Ao abrir o arquivo, o Android pede para <b>permitir instalar apps desta origem</b> (o navegador ou o gerenciador de arquivos). Permita e toque em <b>Instalar</b>. Controle de Xbox por Bluetooth também funciona.</p></div>
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo.apk"><span data-en="APK&lt;br&gt;&lt;small&gt;Android 7 or newer&lt;/small&gt;">APK<br><small>Android 7 ou mais novo</small></span><span class="go" data-en="Download .apk">Baixar .apk</span></a>
+    </div><p class="note" data-en="When you open the file, Android asks you to &lt;b&gt;allow installing apps from this source&lt;/b&gt; (your browser or file manager). Allow it and tap &lt;b&gt;Install&lt;/b&gt;. Bluetooth Xbox controllers work too.">Ao abrir o arquivo, o Android pede para <b>permitir instalar apps desta origem</b> (o navegador ou o gerenciador de arquivos). Permita e toque em <b>Instalar</b>. Controle de Xbox por Bluetooth também funciona.</p></div>
   </div>
-  <p class="lead">Todas as versões ficam em <a href="https://github.com/lucaschf/favo-fundo/releases">github.com/lucaschf/favo-fundo/releases</a>. O que mudou em cada uma está nas <a href="https://github.com/lucaschf/favo-fundo/blob/main/CHANGELOG.md">novidades</a>.</p>
+  <p class="lead" data-en="Every version is at &lt;a href=&quot;https://github.com/lucaschf/favo-fundo/releases&quot;&gt;github.com/lucaschf/favo-fundo/releases&lt;/a&gt;. What changed in each one is in the &lt;a href=&quot;https://github.com/lucaschf/favo-fundo/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.">Todas as versões ficam em <a href="https://github.com/lucaschf/favo-fundo/releases">github.com/lucaschf/favo-fundo/releases</a>. O que mudou em cada uma está nas <a href="https://github.com/lucaschf/favo-fundo/blob/main/CHANGELOG.md">novidades</a>.</p>
 </div></section>
 
 <section class="playband"><div class="wrap">
   <img src="assets/i-nb2.webp" alt="">
-  <h2>Pronto pra pegar o mel?</h2>
-  <p class="lead" style="margin:12px auto 26px">Não precisa instalar nada. Abre no navegador do computador ou do celular.</p>
-  <a class="btn primary" href="jogar/">▶ Jogar agora</a>
+  <h2 data-en="Ready to grab the honey?">Pronto pra pegar o mel?</h2>
+  <p class="lead" style="margin:12px auto 26px" data-en="Nothing to install. It opens in the browser on your computer or phone.">Não precisa instalar nada. Abre no navegador do computador ou do celular.</p>
+  <a class="btn primary" href="jogar/" data-en="▶ Play now">▶ Jogar agora</a>
 </div></section>
 
-<footer><div class="wrap"><span>Favo Fundo · feito por lucaschf</span><span><a href="https://github.com/lucaschf/favo-fundo/blob/main/CHANGELOG.md">Novidades</a> · <a href="https://github.com/lucaschf/favo-fundo">Código no GitHub</a></span></div></footer>
+<footer><div class="wrap"><span data-en="Favo Fundo · made by lucaschf">Favo Fundo · feito por lucaschf</span><span><a href="https://github.com/lucaschf/favo-fundo/blob/main/CHANGELOG.md" data-en="Changelog">Novidades</a> · <a href="https://github.com/lucaschf/favo-fundo" data-en="Code on GitHub">Código no GitHub</a></span></div></footer>
+<script>
+(function(){
+var META={pt:{title:document.title,desc:document.querySelector('meta[name=description]').content,og:document.querySelector('meta[property="og:description"]').content},
+en:{title:'Favo Fundo — platform game',desc:'Favo Fundo is a 2D platformer: a bear with a sun-orb blaster crosses floating islands, caves and the inside of a beehive. Play in your browser or download for Windows, Linux and Android.',og:'A bear, a sun-orb blaster and a whole lot of wasps between him and the honey.'}};
+var els=[].slice.call(document.querySelectorAll('[data-en]')),alts=[].slice.call(document.querySelectorAll('[data-en-alt]'));
+els.forEach(function(e){e.dataset.pt=e.innerHTML});alts.forEach(function(e){e.dataset.ptAlt=e.alt});
+var btn=document.getElementById('lang');
+function set(l){
+  var en=l==='en';
+  els.forEach(function(e){e.innerHTML=en?e.dataset.en:e.dataset.pt});
+  alts.forEach(function(e){e.alt=en?e.dataset.enAlt:e.dataset.ptAlt});
+  document.documentElement.lang=en?'en':'pt-BR';
+  var m=META[en?'en':'pt'];document.title=m.title;
+  document.querySelector('meta[name=description]').content=m.desc;
+  document.querySelector('meta[property="og:description"]').content=m.og;
+  btn.textContent=en?'PT':'EN';btn.setAttribute('aria-label',en?'Mudar para português':'Switch to English');
+  try{localStorage.setItem('favo-fundo-lang',l)}catch(_){}
+}
+var saved=null;try{saved=localStorage.getItem('favo-fundo-lang')}catch(_){}
+var q=(location.search.match(/[?&]lang=(pt|en)/)||[])[1];
+var l=q||saved||(/^pt/i.test(navigator.language||'pt')?'pt':'en');
+if(l==='en')set('en');
+btn.addEventListener('click',function(){set(document.documentElement.lang==='en'?'pt':'en')});
+})();
+</script>
 </body>
 </html>

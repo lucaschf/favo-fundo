@@ -2,10 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
-## [Não lançado]
+## [1.0.12] - 2026-12-13
 
-- Página de apresentação em inglês, com botão para trocar o idioma.
-- Alvéolos de favo como enfeite dentro da colmeia.
+- Página de apresentação em inglês, com botão PT/EN no topo. O idioma escolhido vale também para o jogo.
+- Alvéolos de favo escorrendo mel como enfeite dentro da colmeia.
+- Notas de cada versão no CHANGELOG, mostradas também na página de download da release.
 
 ## [1.0.11] - 2026-12-13
 

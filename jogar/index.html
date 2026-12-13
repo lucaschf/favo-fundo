@@ -113,7 +113,7 @@ function gen(n){
         else L.plats.push({k:'mov',x0:end*T+4,x1:(end+gap)*T-100,x:end*T+4,y:y*T,w:96,t:0,sp:.013,on:false,sw:id});
         comb(end+3,y-2);comb(end+4,y-2);comb(end+5,y-2)}
       const nx=end+gap;isl(nx,ny,nw);foeOn(nx,ny,nw);
-      const DP2=TH===2?['mushG','crystG','dMushB','dCry']:TH===3?['comb2','dCan2','dJar1','dEggs']:['rock','dBush','dGrass','dFlow'];if(ch(.6))L.deco.push({k:DP2[ri(0,DP2.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
+      const DP2=TH===2?['mushG','crystG','dMushB','dCry']:TH===3?['comb2','dCan2','dJar1','dEggs','hcell1','hcell2']:['rock','dBush','dGrass','dFlow'];if(ch(.6))L.deco.push({k:DP2[ri(0,DP2.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
       end=nx+nw;y=ny;prevPlank=false;prevW=nw;continue;
     }
     const ny=Math.max(5,Math.min(12,y+ri(-3,3))),up=y-ny;
@@ -146,7 +146,7 @@ function gen(n){
     if(hive&&!isPlank&&i!==mid&&nw>=5&&ch(.4)){const a=ri(1,2);L.goo.push({x0:(nx+a)*T,x1:(nx+nw-1)*T,y:ny*T})}
     if(hive&&ch(.45))L.drips.push({x:(nx+ri(0,nw-1))*T+16,t:ri(0,140),per:ri(130,190)});
     if(hive&&gap>=3&&ch(.3))L.drips.push({x:(end+1)*T+16,t:ri(0,140),per:ri(140,200)});
-    const DP=TH===2?['mushG','crystG','dMushB','dMushA','dCry','dCry2','dMushB2','dMushA2','dStag']:TH===3?['comb2','dPil','dCan1','dCan2','dJars','dJar1','dJar2','dEggs','dLarv','dCands','dEggs2','dLarv2']:['rock','crystal','dBush','dGrass','dFlow','dGrass','dFlow','dSign'];
+    const DP=TH===2?['mushG','crystG','dMushB','dMushA','dCry','dCry2','dMushB2','dMushA2','dStag']:TH===3?['comb2','dPil','dCan1','dCan2','dJars','dJar1','dJar2','dEggs','dLarv','dCands','dEggs2','dLarv2','hcell0','hcell1','hcell2','hcell0']:['rock','crystal','dBush','dGrass','dFlow','dGrass','dFlow','dSign'];
     if(!isPlank&&nw>=3)for(let q=0;q<3;q++)if(ch(.55))L.deco.push({k:DP[ri(0,DP.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
     end=nx+nw;y=ny;prevPlank=isPlank;prevW=nw;
   }
