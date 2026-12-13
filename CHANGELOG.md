@@ -2,6 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.18] - 2026-12-13
+
+- O sol não mostra mais o corte quadrado em volta do brilho.
+- O mesmo ajuste vale para o tiro, a bolinha de energia, as estrelas e o brilho do cristal.
+
 ## [1.0.17] - 2026-12-13
 
 - A alavanca fica em cima da ilha, e não mais pendurada na beirada.
