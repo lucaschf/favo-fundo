@@ -2,6 +2,12 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.14] - 2026-12-13
+
+- Grama, flores, arbustos e cogumelos balançam com o vento e sacodem quando o urso passa.
+- As velas da colmeia tremulam com brilho próprio.
+- Os cristais da caverna pulsam com brilho.
+
 ## [1.0.13] - 2026-12-13
 
 - As abelhinhas voando no fundo do céu agora batem as asas.

@@ -633,6 +633,7 @@ function bearFrame(){
   if(p.shootT>0)return p.shootT>8?'bear16':'bear19';
   return Math.floor(tick/50)%6===5?'bear4':'bear0';
 }
+const SWAY={dGrass:.07,dFlow:.09,dBush:.025,dMushB:.02,dMushA:.02,dMushB2:.02,dMushA2:.02},FLAME={dCands:[[0,5],[-10.5,21.5],[10.8,22],[.5,33]]};
 const MOTES=[...Array(40)].map((_,i)=>({x:Math.random()*VW,y:Math.random()*VH,p:Math.random()*6.28,z:.3+Math.random()*.7}));
 function drawAmbient(){const th=L.th,night=th<2&&skyNow().stars>.5;
   for(const m of MOTES){m.x+=(.15+m.z*.25)*(th===2?.3:1)+Math.sin(tick*.01+m.p)*.2;m.y+=Math.sin(tick*.02+m.p)*.25-(th===3?.1:.05);if(m.x>VW+10)m.x=-10;if(m.y<-10)m.y=VH+10;if(m.y>VH+10)m.y=-10;
@@ -643,7 +644,11 @@ function drawAmbient(){const th=L.th,night=th<2&&skyNow().stars>.5;
   if(th===2||(th<2&&!night)){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const x=((i*260+80-cam.x*.1)%900+900)%900-130,g3=ctx.createLinearGradient(x,0,x+120,VH);const a=(th===2?.05:.07)*(1+.3*Math.sin(tick*.01+i));g3.addColorStop(0,`rgba(255,230,160,${a})`);g3.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=g3;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,0);ctx.lineTo(x+200,VH);ctx.lineTo(x+110,VH);ctx.fill()}ctx.restore()}}
 function drawWorld(){
   drawTiles();
-  for(const d of L.deco){const sc=(d.s||1)*(d.k==='crystal'?.8:1);if(d.k==='mushG'||d.k==='crystG'||d.k==='crystal')spr('sun',d.x,d.y-14*sc,{s:.6*sc,a:.16+.06*Math.sin(tick*.05+d.x),add:true});if(d.k==='comb2')spr('comb2',d.x,d.y-8*sc,{s:sc*1.2,flip:d.f});else spr(d.k,d.x,d.y+2,{s:sc,flip:d.f})}
+  for(const d of L.deco){const sc=(d.s||1)*(d.k==='crystal'?.8:1);if(d.k==='mushG'||d.k==='crystG'||d.k==='crystal')spr('sun',d.x,d.y-14*sc,{s:.6*sc,a:.16+.06*Math.sin(tick*.05+d.x),add:true});if(d.k==='comb2'){spr('comb2',d.x,d.y-8*sc,{s:sc*1.2,flip:d.f});continue}
+    const sw=SWAY[d.k];let rot=0;if(sw){const near=Math.abs(p.x+p.w/2-d.x)<22&&Math.abs(p.y+p.h-d.y)<12;if(near&&Math.abs(p.vx)>.5)d.rs=Math.min(1,(d.rs||0)+.25)*Math.sign(p.vx);if(d.rs)d.rs*=.94;rot=Math.sin(tick*.035+d.x*.07)*sw+(d.rs||0)*Math.sin(tick*.25)*sw*2.5}
+    if(d.k==='dCry'||d.k==='dCry2')spr('sun',d.x,d.y-12*sc,{s:.5*sc,a:.1+.08*Math.sin(tick*.04+d.x),add:true});
+    spr(d.k,d.x,d.y+2,{s:sc,flip:d.f,rot});
+    const fl=FLAME[d.k];if(fl){const h=AT[d.k][5]/2*sc;for(const [fx0,fy0] of fl){const k2=.8+.2*Math.sin(tick*.3+d.x+fx0*7)+.1*Math.sin(tick*.71+fy0);spr('sun',d.x+(d.f?-fx0:fx0)*sc,d.y+2-h+fy0*sc,{s:.22*sc*k2,a:.4*k2,add:true})}}}
   const P=L.portal;if(P.hidden)spr('goal2',P.x,P.y+3);else if(state==='clear'){spr('sun',P.x+6,P.y-56,{s:1.3,a:.35,add:true,rot:tick*.02});spr('goal1',P.x,P.y+3)}else{spr('sun',P.x+6,P.y-56,{s:.8,a:.12+.08*Math.sin(tick*.08),add:true});spr('goal0',P.x,P.y+3,{rot:Math.sin(tick*.05)*.015})}
   for(const c of L.chk){if(c.on)spr('sun',c.x,c.y-58,{s:.7,a:.3+.1*Math.sin(tick*.1),add:true});spr(c.on?'totem1':'totem0',c.x,c.y+2)}
   for(const q of L.pil)drawPillar(q);

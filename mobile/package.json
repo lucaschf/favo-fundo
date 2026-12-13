@@ -1,6 +1,6 @@
 {
   "name": "favo-fundo-mobile",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "private": true,
   "description": "Favo Fundo para Android (Capacitor)",
   "scripts": {
