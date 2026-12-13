@@ -2,6 +2,12 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.15] - 2026-12-13
+
+- Velas da colmeia acesas, com a chama tremulando quadro a quadro (sprites novos do lote 5).
+- Larvas nos alvéolos respirando e ovos com brilho passando.
+- Favo com uma gota de mel que se forma, estica e cai.
+
 ## [1.0.14] - 2026-12-13
 
 - Grama, flores, arbustos e cogumelos balançam com o vento e sacodem quando o urso passa.

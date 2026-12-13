@@ -113,7 +113,7 @@ function gen(n){
         else L.plats.push({k:'mov',x0:end*T+4,x1:(end+gap)*T-100,x:end*T+4,y:y*T,w:96,t:0,sp:.013,on:false,sw:id});
         comb(end+3,y-2);comb(end+4,y-2);comb(end+5,y-2)}
       const nx=end+gap;isl(nx,ny,nw);foeOn(nx,ny,nw);
-      const DP2=TH===2?['mushG','crystG','dMushB','dCry']:TH===3?['comb2','dCan2','dJar1','dEggs','hcell1','hcell2']:['rock','dBush','dGrass','dFlow'];if(ch(.6))L.deco.push({k:DP2[ri(0,DP2.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
+      const DP2=TH===2?['mushG','crystG','dMushB','dCry']:TH===3?['comb2','dCan2','dJar1','dEggs','hcell1','cdrip']:['rock','dBush','dGrass','dFlow'];if(ch(.6))L.deco.push({k:DP2[ri(0,DP2.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
       end=nx+nw;y=ny;prevPlank=false;prevW=nw;continue;
     }
     const ny=Math.max(5,Math.min(12,y+ri(-3,3))),up=y-ny;
@@ -146,7 +146,7 @@ function gen(n){
     if(hive&&!isPlank&&i!==mid&&nw>=5&&ch(.4)){const a=ri(1,2);L.goo.push({x0:(nx+a)*T,x1:(nx+nw-1)*T,y:ny*T})}
     if(hive&&ch(.45))L.drips.push({x:(nx+ri(0,nw-1))*T+16,t:ri(0,140),per:ri(130,190)});
     if(hive&&gap>=3&&ch(.3))L.drips.push({x:(end+1)*T+16,t:ri(0,140),per:ri(140,200)});
-    const DP=TH===2?['mushG','crystG','dMushB','dMushA','dCry','dCry2','dMushB2','dMushA2','dStag']:TH===3?['comb2','dPil','dCan1','dCan2','dJars','dJar1','dJar2','dEggs','dLarv','dCands','dEggs2','dLarv2','hcell0','hcell1','hcell2','hcell0']:['rock','crystal','dBush','dGrass','dFlow','dGrass','dFlow','dSign'];
+    const DP=TH===2?['mushG','crystG','dMushB','dMushA','dCry','dCry2','dMushB2','dMushA2','dStag']:TH===3?['comb2','dPil','dCan1','dCan2','dJars','dJar1','dJar2','dEggs','dLarv','dCands','dEggs2','dLarv2','hcell0','hcell1','hcell2','cdrip','cdrip']:['rock','crystal','dBush','dGrass','dFlow','dGrass','dFlow','dSign'];
     if(!isPlank&&nw>=3)for(let q=0;q<3;q++)if(ch(.55))L.deco.push({k:DP[ri(0,DP.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
     end=nx+nw;y=ny;prevPlank=isPlank;prevW=nw;
   }
@@ -633,7 +633,7 @@ function bearFrame(){
   if(p.shootT>0)return p.shootT>8?'bear16':'bear19';
   return Math.floor(tick/50)%6===5?'bear4':'bear0';
 }
-const SWAY={dGrass:.07,dFlow:.09,dBush:.025,dMushB:.02,dMushA:.02,dMushB2:.02,dMushA2:.02},FLAME={dCands:[[0,5],[-10.5,21.5],[10.8,22],[.5,33]]};
+const SWAY={dGrass:.07,dFlow:.09,dBush:.025,dMushB:.02,dMushA:.02,dMushB2:.02,dMushA2:.02},ANIM={dCan1:['can1f',[0,1,2,3],7],dCan2:['can2f',[0,1,2,3],7],dCands:['candsf',[0,1,2,3],6],dLarv:['larvc',[0,1,2,1],16],dLarv2:['larvc',[0,1,2,1,0,3,3,0],14],dEggs:['eggc',[0,0,0,0,0,1,2,3],10],dEggs2:['eggc',[0,0,0,0,0,0,1,2,3],10],cdrip:['cdrip',[0,0,0,0,1,2,3,4,5],9]};
 const MOTES=[...Array(40)].map((_,i)=>({x:Math.random()*VW,y:Math.random()*VH,p:Math.random()*6.28,z:.3+Math.random()*.7}));
 function drawAmbient(){const th=L.th,night=th<2&&skyNow().stars>.5;
   for(const m of MOTES){m.x+=(.15+m.z*.25)*(th===2?.3:1)+Math.sin(tick*.01+m.p)*.2;m.y+=Math.sin(tick*.02+m.p)*.25-(th===3?.1:.05);if(m.x>VW+10)m.x=-10;if(m.y<-10)m.y=VH+10;if(m.y>VH+10)m.y=-10;
@@ -647,8 +647,7 @@ function drawWorld(){
   for(const d of L.deco){const sc=(d.s||1)*(d.k==='crystal'?.8:1);if(d.k==='mushG'||d.k==='crystG'||d.k==='crystal')spr('sun',d.x,d.y-14*sc,{s:.6*sc,a:.16+.06*Math.sin(tick*.05+d.x),add:true});if(d.k==='comb2'){spr('comb2',d.x,d.y-8*sc,{s:sc*1.2,flip:d.f});continue}
     const sw=SWAY[d.k];let rot=0;if(sw){const near=Math.abs(p.x+p.w/2-d.x)<22&&Math.abs(p.y+p.h-d.y)<12;if(near&&Math.abs(p.vx)>.5)d.rs=Math.min(1,(d.rs||0)+.25)*Math.sign(p.vx);if(d.rs)d.rs*=.94;rot=Math.sin(tick*.035+d.x*.07)*sw+(d.rs||0)*Math.sin(tick*.25)*sw*2.5}
     if(d.k==='dCry'||d.k==='dCry2')spr('sun',d.x,d.y-12*sc,{s:.5*sc,a:.1+.08*Math.sin(tick*.04+d.x),add:true});
-    spr(d.k,d.x,d.y+2,{s:sc,flip:d.f,rot});
-    const fl=FLAME[d.k];if(fl){const h=AT[d.k][5]/2*sc;for(const [fx0,fy0] of fl){const k2=.8+.2*Math.sin(tick*.3+d.x+fx0*7)+.1*Math.sin(tick*.71+fy0);spr('sun',d.x+(d.f?-fx0:fx0)*sc,d.y+2-h+fy0*sc,{s:.22*sc*k2,a:.4*k2,add:true})}}}
+    const an=ANIM[d.k];if(an){const seq=an[1],fi=seq[Math.floor((tick+d.x*3)/an[2])%seq.length];spr(an[0]+fi,d.x,d.y+2,{s:sc,flip:d.f})}else spr(d.k,d.x,d.y+2,{s:sc,flip:d.f,rot})}
   const P=L.portal;if(P.hidden)spr('goal2',P.x,P.y+3);else if(state==='clear'){spr('sun',P.x+6,P.y-56,{s:1.3,a:.35,add:true,rot:tick*.02});spr('goal1',P.x,P.y+3)}else{spr('sun',P.x+6,P.y-56,{s:.8,a:.12+.08*Math.sin(tick*.08),add:true});spr('goal0',P.x,P.y+3,{rot:Math.sin(tick*.05)*.015})}
   for(const c of L.chk){if(c.on)spr('sun',c.x,c.y-58,{s:.7,a:.3+.1*Math.sin(tick*.1),add:true});spr(c.on?'totem1':'totem0',c.x,c.y+2)}
   for(const q of L.pil)drawPillar(q);
