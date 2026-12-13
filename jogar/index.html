@@ -132,7 +132,7 @@ function gen(n){
     else if(n>=3&&gap>=3&&ch(.25))L.foes.push(mkFoe('moth',(end+gap/2)*T,(Math.min(y,ny)-4)*T,R));
     if(!isPlank&&i!==mid&&i!==sunAt)foeOn(nx,ny,nw);
     if(i===keyAt)L.items.push({k:'key',x:(nx+(nw>>1))*T+16,y:(ny-2)*T});
-    if(i===gateAt){L.gates.push({x:(nx+nw-1)*T+16,y:ny*T,open:0});if(ch(.6))L.items.push({k:'chest',x:(nx+nw-2)*T+16-T,y:ny*T})}
+    if(i===gateAt){L.gates.push({x:(nx+nw-2)*T+16,y:ny*T,open:0});if(ch(.6)&&nw>=5)L.items.push({k:'chest',x:(nx+1)*T+16,y:ny*T})}
     if(puAt.includes(i)&&!isPlank&&i!==sunAt)L.items.push({k:PU[ri(0,PU.length-1)],x:(nx+(nw>>1))*T+16,y:(ny-2)*T});
     if(i===coinAt&&!isPlank)L.items.push({k:'coin',x:(nx+(nw>>1))*T+16,y:(ny-3)*T});
     if(!isPlank&&i!==mid&&i!==gateAt&&nw>=5&&ch(.1))L.items.push({k:'chest',x:(nx+1)*T+16,y:ny*T});
@@ -162,6 +162,8 @@ function gen(n){
     L.portal={x:(fx+6)*T,y:fy*T};comb(fx+1,fy-1);comb(fx+2,fy-1);comb(fx+3,fy-1);MW=fx+12;
   }
   L.g=g.map(r=>r.slice(0,MW));L.W=MW;L.H=H;L.th=theme(n);
+  {const occ=[...L.gates.map(o=>[o.x,46]),...L.pil.map(o=>[o.x,36]),...L.chk.map(o=>[o.x,30]),...L.sws.map(o=>[o.x,30]),...L.items.filter(o=>o.k==='chest').map(o=>[o.x,36]),...L.mush.map(o=>[o.x,30]),...L.haz.filter(o=>o.k!=='log'&&o.k!=='stalc').map(o=>[o.x!=null?o.x:(o.x0+o.x1)/2,o.k==='saw'?Math.abs(o.x1-o.x0)/2+24:40]),[L.portal.x,50]];
+   L.deco=L.deco.filter(d=>!occ.some(([x,r])=>Math.abs(d.x-x)<r+14))}
   {const xs=[...L.wasps.map(w=>w.x0),...L.foes.map(f=>f.x)].sort((a,b)=>a-b);const groundAt=x=>{for(let dx=0;dx<6;dx++)for(const sg of[1,-1]){const tx=Math.floor(x/T)+dx*sg;if(tx<2||tx>=MW)continue;for(let r=2;r<H;r++)if(L.g[r][tx]==='#')return{x:tx*T+16,y:(r-2)*T}}return null};
    let best=0,bx=-1;for(const x of xs){const c=xs.filter(v=>v>=x+150&&v<=x+850).length;if(c>best){best=c;bx=x}}
    const pts=[];if(best>=3&&bx>300)pts.push(bx);if(L.arena)pts.push(L.arena.x0+48);
