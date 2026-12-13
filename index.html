@@ -76,7 +76,7 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--wax);border:1px solid #6b43
 .os a.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 18px;border-radius:14px;background:var(--wax);border:2px solid #6b4318;color:var(--ink);text-decoration:none;font-weight:800}
 .os a.opt:hover{border-color:var(--honey)}
 .os a.opt small{color:var(--mute);font-weight:600}
-.os a.opt .go{font:400 18px 'Lilita One',sans-serif;color:var(--honey);white-space:nowrap}
+.os a.opt>span:first-child{flex:1}.os a.opt .go{flex:none;font:400 17px 'Lilita One',sans-serif;color:#3a1d05;background:linear-gradient(#ffd35a,#e8890c);border-radius:999px;padding:6px 14px;white-space:nowrap}
 .os .note{color:var(--mute);font-size:14px;margin:14px 0 0}
 .os code{background:#120800;border-radius:6px;padding:2px 6px;font-size:13px;color:#ffd98a;overflow-wrap:anywhere}
 .playband{text-align:center;padding:90px 0;background:linear-gradient(180deg,var(--bg),#3a1f08)}
@@ -181,7 +181,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo-linux-amd64.deb"><span>Pacote .deb<br><small>Debian, Ubuntu, Mint</small></span><span class="go">Baixar</span></a>
     </div><p class="note">AppImage: dê permissão e abra com <code>chmod +x FavoFundo-linux-x86_64.AppImage</code> e depois <code>./FavoFundo-linux-x86_64.AppImage</code>.</p></div>
     <div class="os"><h3>Android</h3><div class="opts">
-      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo.apk"><span>APK<br><small>Android 7 ou mais novo, abre deitado e em tela cheia</small></span><span class="go">Baixar .apk</span></a>
+      <a class="opt" href="https://github.com/lucaschf/favo-fundo/releases/latest/download/FavoFundo.apk"><span>APK<br><small>Android 7 ou mais novo</small></span><span class="go">Baixar .apk</span></a>
     </div><p class="note">Ao abrir o arquivo, o Android pede para <b>permitir instalar apps desta origem</b> (o navegador ou o gerenciador de arquivos). Permita e toque em <b>Instalar</b>. Controle de Xbox por Bluetooth também funciona.</p></div>
   </div>
   <p class="lead">Todas as versões ficam em <a href="https://github.com/lucaschf/favo-fundo/releases">github.com/lucaschf/favo-fundo/releases</a>.</p>
