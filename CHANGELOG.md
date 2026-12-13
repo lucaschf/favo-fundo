@@ -2,6 +2,10 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.13] - 2026-12-13
+
+- As abelhinhas voando no fundo do céu agora batem as asas.
+
 ## [1.0.12] - 2026-12-13
 
 - Página de apresentação em inglês, com botão PT/EN no topo. O idioma escolhido vale também para o jogo.

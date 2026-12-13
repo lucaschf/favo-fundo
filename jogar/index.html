@@ -639,7 +639,7 @@ function drawAmbient(){const th=L.th,night=th<2&&skyNow().stars>.5;
     const sx=((m.x-cam.x*m.z*.2)%(VW+20)+VW+20)%(VW+20)-10;
     if(night){const a=Math.max(0,Math.sin(tick*.04+m.p*3));spr('sun',sx,m.y,{s:.18*m.z,a:.5*a,add:true});ctx.fillStyle=`rgba(220,255,140,${a})`;ctx.fillRect(sx-1,m.y-1,2,2)}
     else{ctx.fillStyle=th===2?`rgba(255,180,80,${.5*m.z})`:th===3?`rgba(255,220,120,${.6*m.z})`:`rgba(255,255,220,${.55*m.z})`;ctx.beginPath();ctx.arc(sx,m.y,1+m.z,0,6.29);ctx.fill()}}
-  if(th===0||th===3||(th===1&&!night))for(let i=0;i<3;i++){const t=tick*.6+i*400,x=((t-cam.x*.25)%(VW+200)+VW+200)%(VW+200)-100,y=60+i*55+Math.sin(tick*.05+i)*12;spr('wasp',x,y,{s:.28,a:.45,flip:true})}
+  if(th===0||th===3||(th===1&&!night))for(let i=0;i<3;i++){const t=tick*.6+i*400,x=((t-cam.x*.25)%(VW+200)+VW+200)%(VW+200)-100,y=60+i*55+Math.sin(tick*.05+i)*12;spr('w'+(Math.floor(tick/2+i*2)%4),x,y,{s:.28,a:.45,flip:true,rot:Math.sin(tick*.12+i)*.06})}
   if(th===2||(th<2&&!night)){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const x=((i*260+80-cam.x*.1)%900+900)%900-130,g3=ctx.createLinearGradient(x,0,x+120,VH);const a=(th===2?.05:.07)*(1+.3*Math.sin(tick*.01+i));g3.addColorStop(0,`rgba(255,230,160,${a})`);g3.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=g3;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,0);ctx.lineTo(x+200,VH);ctx.lineTo(x+110,VH);ctx.fill()}ctx.restore()}}
 function drawWorld(){
   drawTiles();
