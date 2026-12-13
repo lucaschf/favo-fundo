@@ -470,6 +470,15 @@ function mkHiveTex(Rr,dark,seed){const hw=Rr*Math.sqrt(3),rh=Rr*1.5,TW=hw*4,TH=r
   return{c,TW,TH}}
 const STRANDS=[...Array(14)].map((_,i)=>({x:i*97+((i*53)%40),l:60+((i*71)%120),w:2+(i%3),ph:i*1.7}));
 function drawHiveBg(){
+  if(BG.hive_far&&BG.hive_mid&&BG.hive_top){
+    band(BG.hive_far,.1,-24-cam.y*.05,VH+48,true);
+    const vg=ctx.createRadialGradient(VW/2,VH*.4,60,VW/2,VH*.5,Math.max(420,VW*.6));vg.addColorStop(0,'rgba(255,190,80,.14)');vg.addColorStop(1,'rgba(20,8,0,.35)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);
+    band(BG.hive_mid,.3,VH*.1-cam.y*.14,VH*.98,true);
+    ctx.fillStyle='rgba(28,12,0,.38)';ctx.fillRect(0,0,VW,VH);
+    ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const x=((i*260+60-cam.x*.08)%900+900)%900-130,g3=ctx.createLinearGradient(x,0,x+140,VH);g3.addColorStop(0,'rgba(255,205,100,.09)');g3.addColorStop(1,'rgba(255,205,100,0)');ctx.fillStyle=g3;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+50,0);ctx.lineTo(x+190,VH);ctx.lineTo(x+110,VH);ctx.fill()}ctx.restore();
+    band(BG.hive_top,.6,-14-cam.y*.1,112,true);return}
+  drawHiveBgOld()}
+function drawHiveBgOld(){
   if(!HIVEFAR){HIVEFAR=mkHiveTex(46,1,7);HIVETEX=mkHiveTex(30,0,3)}
   const gr=ctx.createLinearGradient(0,0,0,VH);gr.addColorStop(0,'#2a1203');gr.addColorStop(1,'#120700');ctx.fillStyle=gr;ctx.fillRect(0,0,VW,VH);
   const tile=(T2,par,yo,a)=>{const ox=-(((cam.x*par)%T2.TW)+T2.TW)%T2.TW,oy=-(((cam.y*par+yo)%T2.TH)+T2.TH)%T2.TH;ctx.save();ctx.globalAlpha=a;for(let x=ox;x<VW;x+=T2.TW)for(let y=oy;y<VH;y+=T2.TH)ctx.drawImage(T2.c,x,y,T2.TW,T2.TH);ctx.restore()};
@@ -711,7 +720,7 @@ function draw(){
 let acc=0,last=performance.now();
 function frame(t){acc+=Math.min(250,t-last);last=t;if(state!=='load')while(acc>=STEP){step();acc-=STEP}else acc=0;draw();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-Promise.all(['bg_hive','bg_cave1','bg_cave2','title','logo','sky_mid','sky_near'].map(n=>loadImg(n+'.webp').then(i=>{BG[n]=i}).catch(()=>0))).catch(()=>0);
+Promise.all(['hive_far','hive_mid','hive_top','bg_cave1','bg_cave2','title','logo','sky_mid','sky_near'].map(n=>loadImg(n+'.webp').then(i=>{BG[n]=i}).catch(()=>0))).catch(()=>0);
 Promise.all([fetch('atlas.json').then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='atlas.webp'}),document.fonts?document.fonts.load("20px 'Lilita One'").catch(()=>0):0])
 .then(([a,i])=>{AT=a;IMG=i;load(1);state='title';cv.focus()})
 .catch(()=>{loadErr='Não consegui carregar os sprites.'});
