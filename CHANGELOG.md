@@ -2,6 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.19] - 2026-12-13
+
+- Corrigido: a tela de pausa às vezes abria sozinha. Agora o jogo só pausa quando a janela perde o foco por mais de meio segundo ou quando o app vai para o fundo, e não mais quando aparece uma notificação rápida.
+- O controle com mapeamento padrão tem preferência, e só o botão Start dele abre a pausa. Outros dispositivos que se apresentam como controle não abrem mais a pausa sozinhos.
+
 ## [1.0.18] - 2026-12-13
 
 - O sol não mostra mais o corte quadrado em volta do brilho.
