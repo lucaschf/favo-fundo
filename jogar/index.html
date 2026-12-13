@@ -215,7 +215,7 @@ const IN_APP=/FavoFundoApp/.test(navigator.userAgent);
 function menuItems(){const it=[['Continuar',()=>{state='play'}],['Música: '+(musicOn?'ligada':'desligada'),()=>setMusic(!musicOn)],['Efeitos sonoros: '+(sfxOn?'ligados':'desligados'),()=>{setSfx(!sfxOn);SFX.comb()}]];if(!IN_APP)it.push([isFull()?'Sair da tela cheia':'Tela cheia',()=>toggleFs()]);it.push(['Voltar ao início',()=>{state='title';load(1)}]);return it}
 function openMenu(){if(state==='play'){state='pause';menuSel=0;SFX.comb()}}
 function menuMove(d){const n=menuItems().length;menuSel=(menuSel+d+n)%n;SFX.comb()}
-function menuAct(i){const it=menuItems()[i==null?menuSel:i];if(it){audio();it[1]()}}
+function menuAct(i){const it=menuItems()[i==null?menuSel:i];if(it){audio();it[1]();jPrev=1;startTap=false;tapX=-1;tapY=-1}}
 function setMusic(m){musicOn=m;try{localStorage.setItem('favo-fundo-music',m?'1':'0')}catch(e){}}
 
 
