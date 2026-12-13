@@ -2,6 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.20] - 2026-12-13
+
+- A estalagmite de pedra das cavernas fica assentada na grama da ilha, em qualquer tamanho, e não parece mais flutuar.
+- Ela só aparece onde cabe inteira sobre a ilha, e não fica mais pendurada para fora da beirada.
+
 ## [1.0.19] - 2026-12-13
 
 - Corrigido: a tela de pausa às vezes abria sozinha. Agora o jogo só pausa quando a janela perde o foco por mais de meio segundo ou quando o app vai para o fundo, e não mais quando aparece uma notificação rápida.

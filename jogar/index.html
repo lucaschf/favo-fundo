@@ -165,7 +165,8 @@ function gen(n){
   for(const w of L.sws){const busy=()=>[...L.gates,...L.pil,...L.chk,...L.mush,...L.items.filter(o=>o.k==='chest'),...L.haz.filter(z=>z.k==='gey')].some(o=>Math.abs(o.x-w.x)<40&&Math.abs(o.y-w.y)<40);for(let k=0;k<3&&busy();k++)w.x-=T}
   L.haz=L.haz.filter(z=>z.k!=='gey'||!L.mush.some(m=>Math.abs(m.x-z.x)<56&&Math.abs(m.y-z.y)<40));
   {const occ=[...L.gates.map(o=>[o.x,46]),...L.pil.map(o=>[o.x,36]),...L.chk.map(o=>[o.x,30]),...L.sws.map(o=>[o.x,30]),...L.items.filter(o=>o.k==='chest').map(o=>[o.x,36]),...L.mush.map(o=>[o.x,30]),...L.haz.filter(o=>o.k!=='log'&&o.k!=='stalc').map(o=>[o.x!=null?o.x:(o.x0+o.x1)/2,o.k==='saw'?Math.abs(o.x1-o.x0)/2+24:40]),[L.portal.x,50]];
-   L.deco=L.deco.filter(d=>!occ.some(([x,r])=>Math.abs(d.x-x)<r+14))}
+   L.deco=L.deco.filter(d=>!occ.some(([x,r])=>Math.abs(d.x-x)<r+14))
+   L.deco=L.deco.filter(d=>{if(d.k!=='dStag')return true;const r=Math.round(d.y/T),hw=Math.ceil(30*d.s)+6,gr=x=>(L.g[r]||[])[Math.floor(x/T)]==='#';for(const dx of[0,-T,T,-2*T,2*T]){const x=d.x+dx;if(gr(x-hw)&&gr(x+hw)){d.x=x;return true}}return false})}
   {const xs=[...L.wasps.map(w=>w.x0),...L.foes.map(f=>f.x)].sort((a,b)=>a-b);const groundAt=x=>{for(let dx=0;dx<6;dx++)for(const sg of[1,-1]){const tx=Math.floor(x/T)+dx*sg;if(tx<2||tx>=MW)continue;for(let r=2;r<H;r++)if(L.g[r][tx]==='#')return{x:tx*T+16,y:(r-2)*T}}return null};
    let best=0,bx=-1;for(const x of xs){const c=xs.filter(v=>v>=x+150&&v<=x+850).length;if(c>best){best=c;bx=x}}
    const pts=[];if(best>=3&&bx>300)pts.push(bx);if(L.arena)pts.push(L.arena.x0+48);
@@ -649,7 +650,7 @@ function drawWorld(){
   for(const d of L.deco){const sc=(d.s||1)*(d.k==='crystal'?.8:1);if(d.k==='mushG'||d.k==='crystG'||d.k==='crystal')spr('sun',d.x,d.y-14*sc,{s:.6*sc,a:.16+.06*Math.sin(tick*.05+d.x),add:true});if(d.k==='comb2'){spr('comb2',d.x,d.y-8*sc,{s:sc*1.2,flip:d.f});continue}
     const sw=SWAY[d.k];let rot=0;if(sw){const near=Math.abs(p.x+p.w/2-d.x)<22&&Math.abs(p.y+p.h-d.y)<12;if(near&&Math.abs(p.vx)>.5)d.rs=Math.min(1,(d.rs||0)+.25)*Math.sign(p.vx);if(d.rs)d.rs*=.94;rot=Math.sin(tick*.035+d.x*.07)*sw+(d.rs||0)*Math.sin(tick*.25)*sw*2.5}
     if(d.k==='dCry'||d.k==='dCry2')spr('sun',d.x,d.y-12*sc,{s:.5*sc,a:.1+.08*Math.sin(tick*.04+d.x),add:true});
-    const an=ANIM[d.k];if(an){const seq=an[1],fi=seq[Math.floor((tick+d.x*3)/an[2])%seq.length];spr(an[0]+fi,d.x,d.y+2,{s:sc,flip:d.f})}else spr(d.k,d.x,d.y+2,{s:sc,flip:d.f,rot})}
+    const an=ANIM[d.k];if(an){const seq=an[1],fi=seq[Math.floor((tick+d.x*3)/an[2])%seq.length];spr(an[0]+fi,d.x,d.y+2,{s:sc,flip:d.f})}else spr(d.k,d.x,d.y+2+(d.k==='dStag'?9*sc:0),{s:sc,flip:d.f,rot})}
   const P=L.portal;if(P.hidden)spr('goal2',P.x,P.y+3);else if(state==='clear'){spr('sun',P.x+6,P.y-56,{s:1.3,a:.35,add:true,rot:tick*.02});spr('goal1',P.x,P.y+3)}else{spr('sun',P.x+6,P.y-56,{s:.8,a:.12+.08*Math.sin(tick*.08),add:true});spr('goal0',P.x,P.y+3,{rot:Math.sin(tick*.05)*.015})}
   for(const c of L.chk){if(c.on)spr('sun',c.x,c.y-58,{s:.7,a:.3+.1*Math.sin(tick*.1),add:true});spr(c.on?'totem1':'totem0',c.x,c.y+2)}
   for(const q of L.pil)drawPillar(q);
