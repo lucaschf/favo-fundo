@@ -2,6 +2,13 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.16] - 2026-12-13
+
+- Gêiser de mel com erupção desenhada quadro a quadro: borbulha, jorra com coroa de respingos, desaba em gotas e deixa uma poça.
+- O jato do gêiser ficou mais alto, e a área que machuca acompanha o desenho.
+- Gêiser não nasce mais colado num cogumelo de pulo.
+- Corrigido: "Reiniciar fase" agora volta com as vidas do começo da fase (no mínimo 3), em vez de manter as que sobraram.
+
 ## [1.0.15] - 2026-12-13
 
 - Velas da colmeia acesas, com a chama tremulando quadro a quadro (sprites novos do lote 5).
