@@ -1,0 +1,67 @@
+# Novidades do Favo Fundo
+
+Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
+
+## [Não lançado]
+
+- Página de apresentação em inglês, com botão para trocar o idioma.
+- Alvéolos de favo como enfeite dentro da colmeia.
+
+## [1.0.11] - 2026-12-13
+
+- O portão trancado fica dentro da ilha, e não mais na beirada.
+- Enfeites não nascem mais em cima de baús, portões, alavancas e outros objetos.
+
+## [1.0.10] - 2026-12-13
+
+- Sprites do lote 4: vespa com animação, cuspe completo da Larva Gigante, gota de cera na colmeia e tronco balançando.
+- Os blocos cinza que apareciam nas fases do céu foram removidos.
+
+## [1.0.9] - 2026-12-13
+
+- Novo fundo da colmeia, pintado em três camadas: salão, pilares de favo e teto pingando mel.
+
+## [1.0.8] - 2026-12-13
+
+- "Reiniciar fase" no menu de pausa.
+- Idioma português ou inglês, escolhido no menu e detectado pelo navegador na primeira vez.
+
+## [1.0.7] - 2026-12-13
+
+- Gêiser de mel com jato mais orgânico e bolhas de aviso antes de soltar.
+- Gêiseres não aparecem mais em cima de baús e portões.
+
+## [1.0.6] - 2026-12-13
+
+- Corrigido: no controle, "Voltar ao início" reiniciava a partida em vez de voltar para a tela inicial.
+
+## [1.0.5] - 2026-12-13
+
+- Fundo da caverna nítido e cobrindo a tela inteira.
+- O escurecido das bordas acompanha telas largas.
+
+## [1.0.4] - 2026-12-13
+
+- Placa de saída acesa sem o brilho cortado.
+- Cuspe da Larva Gigante com a ponta suave.
+
+## [1.0.3] - 2026-12-13
+
+- Placa de saída no lugar do portal no fim das fases.
+- Tela cheia em qualquer proporção, incluindo monitores ultrawide.
+- Menu de pausa com música, efeitos sonoros e tela cheia.
+
+## [1.0.2] - 2026-12-12
+
+- Versão para Android (APK) e botão de download na página.
+
+## [1.0.1] - 2026-12-12
+
+- Recordes com nome: os 10 melhores ficam salvos no aparelho, com tabela na tela de fim de jogo.
+
+## [1.0.0] - 2026-12-12
+
+- Primeira versão com página de apresentação, jogo no navegador e apps para Windows e Linux.
+- Controle de Xbox, com vibração ao levar dano.
+- Tiros de longe doem mais e não empurram; golpes de perto continuam empurrando.
+- Botões de toque mais para dentro da tela, respeitando a área segura do celular.

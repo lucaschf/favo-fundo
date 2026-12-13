@@ -84,6 +84,24 @@ jobs:
         with:
           path: out
           merge-multiple: true
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - name: Notas da versão a partir do CHANGELOG
+        env:
+          VER: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', inputs.version) }}
+        run: |
+          v="${VER#v}"
+          awk -v v="$v" '/^## \[/{f=index($0,"["v"]")>0;next} f' src/CHANGELOG.md > notes.md
+          { echo "## Novidades"; echo; cat notes.md; echo; echo "## Baixar"; echo; } > body.md
+          cat >> body.md <<'TXT'
+          Baixe a versão do seu sistema:
+          - **Windows (instalador):** FavoFundo-Setup.exe
+          - **Windows (portátil, sem instalar):** FavoFundo-Portatil.exe
+          - **Linux (AppImage):** FavoFundo-linux-x86_64.AppImage — dê permissão de execução e abra
+          - **Linux (Debian/Ubuntu):** FavoFundo-linux-amd64.deb
+          - **Android:** FavoFundo.apk — permita instalar apps desta origem quando o Android pedir
+          TXT
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', inputs.version) }}
@@ -91,10 +109,4 @@ jobs:
           name: Favo Fundo ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', inputs.version) }}
           make_latest: true
           files: out/*
-          body: |
-            Baixe a versão do seu sistema:
-            - **Windows (instalador):** FavoFundo-Setup.exe
-            - **Windows (portátil, sem instalar):** FavoFundo-Portatil.exe
-            - **Linux (AppImage):** FavoFundo-linux-x86_64.AppImage — dê permissão de execução e abra
-            - **Linux (Debian/Ubuntu):** FavoFundo-linux-amd64.deb
-            - **Android:** FavoFundo.apk — permita instalar apps desta origem quando o Android pedir
+          body_path: body.md

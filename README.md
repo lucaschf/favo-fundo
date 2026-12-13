@@ -4,7 +4,8 @@ Jogo de plataforma 2D: um urso com um lançador de orbes de sol atravessa ilhas 
 
 - **Página do jogo:** https://lucaschf.github.io/favo-fundo/
 - **Jogar no navegador:** https://lucaschf.github.io/favo-fundo/jogar/
-- **Windows e Linux:** [Releases](https://github.com/lucaschf/favo-fundo/releases)
+- **Windows, Linux e Android:** [Releases](https://github.com/lucaschf/favo-fundo/releases)
+- **Novidades de cada versão:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Estrutura
 
@@ -31,7 +32,7 @@ npm install
 npm start
 ```
 
-Para gerar os pacotes: `npm run dist:linux` (AppImage e .deb) e `npm run dist:win` (instalador e portátil; no Linux exige wine). Para publicar uma versão nova, crie uma tag `vX.Y.Z` e envie: o GitHub Actions monta os arquivos e cria a release.
+Para gerar os pacotes: `npm run dist:linux` (AppImage e .deb) e `npm run dist:win` (instalador e portátil; no Linux exige wine). Para publicar uma versão nova, escreva o que mudou numa seção `## [X.Y.Z]` do `CHANGELOG.md` e dispare o workflow `release.yml` com a versão (ou envie uma tag `vX.Y.Z`): o GitHub Actions monta os arquivos e cria a release com essas notas.
 
 ## Controles
 
