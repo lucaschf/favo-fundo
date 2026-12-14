@@ -317,7 +317,7 @@ function updBoss(){const b=L.boss,A=L.arena;if(!b||b.st==='gone')return;
   }
   if(b.k==='rhino'){hb=rhinoUpd(b,A,px,py,rage,cad)}
   b.hb=hb;
-  if(ov(p.x,p.y+(p.crouch?16:0),p.w,p.h-(p.crouch?16:0),hb.x,hb.y,hb.w,hb.h)){if(p.pb<=hb.y+12&&p.vy>0){if(b.inv<=0)dmgBoss(3);p.vy=-11;p.y=hb.y-p.h-1}else hurt(30,b.x)}
+  if(ov(p.x,p.y+(p.crouch?16:0),p.w,p.h-(p.crouch?16:0),hb.x,hb.y,hb.w,hb.h)){if(p.pb<=hb.y+12&&p.vy>0){const vul=(b.k==='grub'&&b.st==='stun')||(b.k==='rhino'&&b.st==='flip');if(vul){if(b.inv<=0){dmgBoss(3);b.inv=60}p.vy=-11;p.y=hb.y-p.h-1}else{p.vy=-8;p.y=hb.y-p.h-1;hurt(20,b.x)}}else hurt(30,b.x)}
 }
 function updHaz(){const cx=p.x+p.w/2,feet=p.y+p.h,ph=p.y+(p.crouch?16:0);
   for(const h of L.haz){

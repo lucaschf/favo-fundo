@@ -2,6 +2,10 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.22] - 2026-12-14
+
+- Corrigido: dava para ficar pulando na cabeça de um chefão até ele morrer. Agora pular na cabeça só machuca a Larva Gigante quando ela está tonta e o Rei Besouro quando está de barriga para cima, uma vez a cada abertura. Fora disso, o urso leva dano e é jogado para o lado.
+
 ## [1.0.21] - 2026-12-14
 
 - Chefões mais difíceis: o tiro triplo não aparece mais na entrada das arenas, e o efeito acaba quando a luta começa.
