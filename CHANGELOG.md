@@ -2,6 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.21] - 2026-12-14
+
+- Chefões mais difíceis: o tiro triplo não aparece mais na entrada das arenas, e o efeito acaba quando a luta começa.
+- Enfeites nascem só nos blocos internos das ilhas, e não mais na ponta arredondada, onde podiam ficar flutuando.
+
 ## [1.0.20] - 2026-12-13
 
 - A estalagmite de pedra das cavernas fica assentada na grama da ilha, em qualquer tamanho, e não parece mais flutuar.

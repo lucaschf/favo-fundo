@@ -113,7 +113,7 @@ function gen(n){
         else L.plats.push({k:'mov',x0:end*T+4,x1:(end+gap)*T-100,x:end*T+4,y:y*T,w:96,t:0,sp:.013,on:false,sw:id});
         comb(end+3,y-2);comb(end+4,y-2);comb(end+5,y-2)}
       const nx=end+gap;isl(nx,ny,nw);foeOn(nx,ny,nw);
-      const DP2=TH===2?['mushG','crystG','dMushB','dCry']:TH===3?['comb2','dCan2','dJar1','dEggs','hcell1','cdrip']:['rock','dBush','dGrass','dFlow'];if(ch(.6))L.deco.push({k:DP2[ri(0,DP2.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
+      const DP2=TH===2?['mushG','crystG','dMushB','dCry']:TH===3?['comb2','dCan2','dJar1','dEggs','hcell1','cdrip']:['rock','dBush','dGrass','dFlow'];if(ch(.6))L.deco.push({k:DP2[ri(0,DP2.length-1)],x:(nx+(nw>=3?ri(1,nw-2):ri(0,nw-1)))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
       end=nx+nw;y=ny;prevPlank=false;prevW=nw;continue;
     }
     const ny=Math.max(5,Math.min(12,y+ri(-3,3))),up=y-ny;
@@ -147,7 +147,7 @@ function gen(n){
     if(hive&&ch(.45))L.drips.push({x:(nx+ri(0,nw-1))*T+16,t:ri(0,140),per:ri(130,190)});
     if(hive&&gap>=3&&ch(.3))L.drips.push({x:(end+1)*T+16,t:ri(0,140),per:ri(140,200)});
     const DP=TH===2?['mushG','crystG','dMushB','dMushA','dCry','dCry2','dMushB2','dMushA2','dStag']:TH===3?['comb2','dPil','dCan1','dCan2','dJars','dJar1','dJar2','dEggs','dLarv','dCands','dEggs2','dLarv2','hcell0','hcell1','hcell2','cdrip','cdrip']:['rock','crystal','dBush','dGrass','dFlow','dGrass','dFlow','dSign'];
-    if(!isPlank&&nw>=3)for(let q=0;q<3;q++)if(ch(.55))L.deco.push({k:DP[ri(0,DP.length-1)],x:(nx+ri(0,nw-1))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
+    if(!isPlank&&nw>=3)for(let q=0;q<3;q++)if(ch(.55))L.deco.push({k:DP[ri(0,DP.length-1)],x:(nx+(nw>=3?ri(1,nw-2):ri(0,nw-1)))*T+16,y:ny*T,s:.6+R()*.5,f:ch(.5)});
     end=nx+nw;y=ny;prevPlank=isPlank;prevW=nw;
   }
   let MW;
@@ -169,7 +169,7 @@ function gen(n){
    L.deco=L.deco.filter(d=>{if(d.k!=='dStag')return true;const r=Math.round(d.y/T),hw=Math.ceil(30*d.s)+6,gr=x=>(L.g[r]||[])[Math.floor(x/T)]==='#';for(const dx of[0,-T,T,-2*T,2*T]){const x=d.x+dx;if(gr(x-hw)&&gr(x+hw)){d.x=x;return true}}return false})}
   {const xs=[...L.wasps.map(w=>w.x0),...L.foes.map(f=>f.x)].sort((a,b)=>a-b);const groundAt=x=>{for(let dx=0;dx<6;dx++)for(const sg of[1,-1]){const tx=Math.floor(x/T)+dx*sg;if(tx<2||tx>=MW)continue;for(let r=2;r<H;r++)if(L.g[r][tx]==='#')return{x:tx*T+16,y:(r-2)*T}}return null};
    let best=0,bx=-1;for(const x of xs){const c=xs.filter(v=>v>=x+150&&v<=x+850).length;if(c>best){best=c;bx=x}}
-   const pts=[];if(best>=3&&bx>300)pts.push(bx);if(L.arena)pts.push(L.arena.x0+48);
+   const pts=[];if(best>=3&&bx>300&&!(L.arena&&bx>L.arena.x0-400))pts.push(bx);
    for(const x of pts){const gp=groundAt(x);if(gp)L.items.push({k:'sun',x:gp.x,y:gp.y})}}
   const C=rng(n*31+7);L.clouds=[...Array(9)].map((_,i)=>({x:i*130+C()*80,y:20+C()*150,s:.6+C()*.8}));
   L.far=[...Array(6)].map((_,i)=>({x:i*260+C()*120,y:80+C()*160,s:.35+C()*.4,k:(C(),'island')}));
@@ -395,7 +395,7 @@ function updPlay(jE){
   for(const c of L.chk){if(!c.on&&Math.abs(cx-c.x)<24&&Math.abs(p.y+p.h-c.y)<60){c.on=true;chk={x:c.x-11,y:c.y};SFX.chk();burst(c.x,c.y-44,'#ffcf4a',18,3);pop(c.x,c.y-70,tr('Ponto salvo'))}}
   for(const q of L.pil){q.act=Math.max(0,q.act-.05);if(Math.abs(cx-q.x)<26&&Math.abs(p.y+p.h-q.y)<6&&energy<100&&q.lv>0){energy=Math.min(100,energy+.9);q.lv=Math.max(0,q.lv-.0022);q.act=1;if(tick%24===0)fx('fxW',q.x,q.y+2,4,5);if(tick%6===0){burst(q.x+(Math.random()-.5)*12,q.y-30,'#ffc23a',1,.6);if(tick%18===0)tone(500+energy*6,0,.05,'triangle',.04)}if(energy>=100){SFX.chk();pop(q.x,q.y-110,tr('Energia cheia'))}}}
   for(const w of L.sws){const t=Math.abs(cx-w.x)<18&&p.y+p.h>w.y-50&&p.y<w.y;if(t&&!w.touch)toggleSw(w);w.touch=t}
-  if(L.boss&&!L.bossOn&&L.boss.st!=='gone'&&L.boss.st!=='dead'&&p.x>L.arena.x0+150){L.bossOn=true;tone(110,55,.8,'sawtooth',.1);shake=10;pop(L.arena.x0+320,L.arena.y-230,tr(L.boss.name)+'!')}
+  if(L.boss&&!L.bossOn&&L.boss.st!=='gone'&&L.boss.st!=='dead'&&p.x>L.arena.x0+150){L.bossOn=true;power=0;tone(110,55,.8,'sawtooth',.1);shake=10;pop(L.arena.x0+320,L.arena.y-230,tr(L.boss.name)+'!')}
   if(L.bossOn)updBoss();
   updFoes();
   for(const d of L.drips){d.t++;if(d.t>=d.per){d.t=0;if(Math.abs(d.x-(cam.x+VW/2))<VW){stings.push({x:d.x,y:Math.max(cam.y,0)+14,vx:0,vy:0,g:.28,drip:1,life:200})}}}
