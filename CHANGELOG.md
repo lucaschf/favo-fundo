@@ -2,6 +2,16 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.28] - 2026-12-15
+
+- Inimigos novos no Jardim de flores:
+  - Joaninha blindada: o tiro só fecha o casco dela; pulando em cima ela vira de barriga para cima e fica vulnerável.
+  - Libélula: carrega com as asas brilhando e investe reto quando o urso se alinha com ela.
+- Inimigos novos na Floresta de raízes:
+  - Centopeia: rápida, e cada tiro ou pulo arranca um gomo até sobrar só a cabeça.
+  - Cogumelo bufante: incha e solta uma nuvem de esporos que tira energia de quem estiver perto.
+- A página de apresentação lista os inimigos novos.
+
 ## [1.0.27] - 2026-12-15
 
 - O jogo agora tem 7 mundos de 4 fases (28 no total), cada um com seu cenário e terminando com o seu chefão: Ilhas do céu (Rainha Vespa), Ilhas altas (Rei Besouro), Jardim de flores (Larva Gigante), Caverna (Aranha-Âmbar), Floresta de raízes (Colosso de Cera), Dentro da colmeia (Imperatriz do Favo) e Coração da Colmeia (Rei Vespão).
