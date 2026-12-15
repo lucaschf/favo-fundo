@@ -2,6 +2,14 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.23] - 2026-12-15
+
+- O jogo agora tem final: a fase 15 é a última, dentro da colmeia.
+- Chefão final novo, a Imperatriz do Favo, com luta em três etapas: no trono (leques de bolas de mel e vespas de reforço), voando (rasantes e chuva de ferrões com aviso no chão) e no chão (ondas de mel para pular e investida que a deixa tonta ao bater na parede).
+- Tela de vitória com bônus de 5.000 pontos por vida restante, e a tabela de recordes mostra "Você venceu!".
+- A escolha de fase na tela inicial vai até a 15.
+- A página de apresentação menciona a batalha final.
+
 ## [1.0.22] - 2026-12-14
 
 - Corrigido: dava para ficar pulando na cabeça de um chefão até ele morrer. Agora pular na cabeça só machuca a Larva Gigante quando ela está tonta e o Rei Besouro quando está de barriga para cima, uma vez a cada abertura. Fora disso, o urso leva dano e é jogado para o lado.
