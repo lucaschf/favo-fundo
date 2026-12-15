@@ -2,6 +2,10 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.25] - 2026-12-15
+
+- Recordes no menu de pausa e na tela inicial: aperte R no teclado, Y no controle ou toque na linha de recordes na parte de baixo da tela.
+
 ## [1.0.24] - 2026-12-15
 
 - A tabela de recordes guarda só os 5 melhores, e não mais 10. O nome só é pedido quando a partida entra nesse top 5.
