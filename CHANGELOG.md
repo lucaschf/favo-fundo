@@ -2,6 +2,10 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.29] - 2026-12-15
+
+- Corrigido: a centopeia aparecia com os gomos soltos. Agora a cabeça, os gomos e a cauda andam encostados.
+
 ## [1.0.28] - 2026-12-15
 
 - Inimigos novos no Jardim de flores:
