@@ -2,6 +2,11 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.26] - 2026-12-15
+
+- Imperatriz do Favo, etapa do trono: o segundo leque de bolas de mel sai meio segundo mais tarde, dando tempo de desviar de um e depois do outro.
+- Etapa do chão: ela não encurrala mais. Para de andar quando chega perto e recua um pouco. Ficou mais baixa para o pulo, então dá para passar por cima dela. Cair na cabeça dela fora da tontura só faz o urso quicar, sem levar dano.
+
 ## [1.0.25] - 2026-12-15
 
 - Recordes no menu de pausa e na tela inicial: aperte R no teclado, Y no controle ou toque na linha de recordes na parte de baixo da tela.

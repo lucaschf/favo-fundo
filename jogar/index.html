@@ -300,7 +300,7 @@ function empUpd(b,A,px,py){const r=b.hp/b.max,rage=r<.5;
   b.at++;
   if(b.ph===1){b.y=A.y;b.face=-1;
     if(b.st==='idle'){if(b.t%(rage?95:115)===0){b.st=Math.random()<.62?'cast':'summon';b.at=0}}
-    else if(b.st==='cast'){if(b.at===24||b.at===52){const a0=Math.atan2(py-(b.y-95),px-(b.x-60)),m=5,off=b.at===52?.11:0;for(let i=0;i<m;i++){const a=a0+(i-(m-1)/2)*.24+off;stings.push({x:b.x-60,y:b.y-95,vx:Math.cos(a)*3.4,vy:Math.sin(a)*3.4,life:220,eorb:1})}tone(260,620,.25,'triangle',.06)}if(b.at>78)b.st='idle'}
+    else if(b.st==='cast'){if(b.at===24||b.at===84){const a0=Math.atan2(py-(b.y-95),px-(b.x-60)),m=5,off=b.at===84?.11:0;for(let i=0;i<m;i++){const a=a0+(i-(m-1)/2)*.24+off;stings.push({x:b.x-60,y:b.y-95,vx:Math.cos(a)*3.4,vy:Math.sin(a)*3.4,life:220,eorb:1})}tone(260,620,.25,'triangle',.06)}if(b.at>110)b.st='idle'}
     else if(b.st==='summon'){if(b.at===20){for(let i=0;i<2;i++){const w=mkWasp(3,Math.random,b.x-90-i*60,b.y-170);w.sum=1;L.wasps.push(w)}SFX.chk()}if(b.at>45)b.st='idle'}
     return{x:b.x-62,y:A.y-122,w:118,h:150}}
   if(b.ph===2){
@@ -315,13 +315,13 @@ function empUpd(b,A,px,py){const r=b.hp/b.max,rage=r<.5;
     return{x:b.x-50,y:b.y-62,w:100,h:118}}
   if(b.st==='fall'){if(b.at===1)b.y+=75;b.vy+=.5;b.y+=b.vy;if(b.y>=A.y){b.y=A.y;b.st='land';b.at=0;shake=18;SFX.stomp();burst(b.x,A.y-10,'#ffd36b',16,3)}}
   else if(b.st==='land'){b.y=A.y;if(b.at>55){b.st='gidle';b.at=0}}
-  else if(b.st==='gidle'){b.y=A.y;b.face=px>b.x?1:-1;b.x+=b.face*(rage?1.6:1.15);if(b.at>(rage?70:95)){b.st=Math.random()<.55?'windc':'slam';b.at=0}}
+  else if(b.st==='gidle'){b.y=A.y;b.face=px>b.x?1:-1;if(Math.abs(px-b.x)>120)b.x+=b.face*(rage?1.6:1.15);else b.x-=b.face*.6;if(b.at>(rage?70:95)){b.st=Math.random()<.55?'windc':'slam';b.at=0}}
   else if(b.st==='windc'){b.face=px>b.x?1:-1;if(b.at>34){b.st='charge';b.at=0;b.vx=b.face*7.2;tone(160,90,.3,'sawtooth',.07)}}
   else if(b.st==='charge'){b.x+=b.vx;if(b.at%5===0)burst(b.x-b.face*50,A.y-6,'#c89a50',3,1.5);if(b.x<A.x0+85||b.x>A.x1-85){b.x=Math.max(A.x0+85,Math.min(A.x1-85,b.x));b.st='stun';b.at=0;shake=16;SFX.stomp()}}
   else if(b.st==='stun'){if(b.at>150){b.st='gidle';b.at=0}}
   else if(b.st==='slam'){if(b.at===26){for(const d of[-1,1])stings.push({x:b.x+d*55,y:A.y,vx:d*(rage?4.8:4),life:200,shock:1,wave:1,w:26,h:40});shake=12;SFX.stomp()}if(b.at>62){b.st='gidle';b.at=0}}
   b.x=Math.max(A.x0+80,Math.min(A.x1-80,b.x));
-  return{x:b.x-58,y:A.y-128,w:116,h:128}}
+  return{x:b.x-46,y:A.y-80,w:92,h:80}}
 function updBoss(){const b=L.boss,A=L.arena;if(!b||b.st==='gone')return;
   b.t++;if(b.flash>0)b.flash--;if(b.inv>0)b.inv--;
   const px=p.x+p.w/2,py=p.y+p.h/2;
@@ -349,7 +349,7 @@ function updBoss(){const b=L.boss,A=L.arena;if(!b||b.st==='gone')return;
   if(b.k==='rhino'){hb=rhinoUpd(b,A,px,py,rage,cad)}
   if(b.k==='empress'){hb=empUpd(b,A,px,py)}
   b.hb=hb;
-  if(ov(p.x,p.y+(p.crouch?16:0),p.w,p.h-(p.crouch?16:0),hb.x,hb.y,hb.w,hb.h)){if(p.pb<=hb.y+12&&p.vy>0){const vul=(b.k==='grub'&&b.st==='stun')||(b.k==='rhino'&&b.st==='flip')||(b.k==='empress'&&b.st==='stun');if(vul){if(b.inv<=0){dmgBoss(3);b.inv=60}p.vy=-11;p.y=hb.y-p.h-1}else{p.vy=-8;p.y=hb.y-p.h-1;hurt(20,b.x)}}else hurt(30,b.x)}
+  if(ov(p.x,p.y+(p.crouch?16:0),p.w,p.h-(p.crouch?16:0),hb.x,hb.y,hb.w,hb.h)){if(p.pb<=hb.y+12&&p.vy>0){const vul=(b.k==='grub'&&b.st==='stun')||(b.k==='rhino'&&b.st==='flip')||(b.k==='empress'&&b.st==='stun');if(vul){if(b.inv<=0){dmgBoss(3);b.inv=60}p.vy=-11;p.y=hb.y-p.h-1}else if(b.k==='empress'&&b.ph===3){p.vy=-10;p.y=hb.y-p.h-1;SFX.comb()}else{p.vy=-8;p.y=hb.y-p.h-1;hurt(20,b.x)}}else hurt(30,b.x)}
 }
 function updHaz(){const cx=p.x+p.w/2,feet=p.y+p.h,ph=p.y+(p.crouch?16:0);
   for(const h of L.haz){
@@ -656,7 +656,7 @@ function drawEmpress(b,fl,a){const A=L.arena;
   for(const w of L.ewarn)if(w.t>0)spr(tick%10<5?'emWarn0':'emWarn1',w.x,A.y-24,{a:.9});
   let f,ctr=false,y=b.y;const st=b.st;
   if(st==='dead')f='emDead';
-  else if(b.ph===1)f=st==='cast'?(b.at<24||(b.at>36&&b.at<52)?'emT2':'emT3'):st==='summon'?'emT2':(Math.floor(tick/22)%2?'emT1':'emT0');
+  else if(b.ph===1)f=st==='cast'?(b.at<24||(b.at>62&&b.at<84)?'emT2':'emT3'):st==='summon'?'emT2':(Math.floor(tick/22)%2?'emT1':'emT0');
   else if(st==='rise'||st==='fidle'||st==='frise'||st==='rain'||st==='warnd'){f='emF'+(Math.floor(tick/3)%4);ctr=true;if(fl)f='emHurt'}
   else if(st==='dive'){f='emDive';ctr=true}
   else if(st==='fall'){f='emHurt';ctr=b.at<=1}
