@@ -2,6 +2,19 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.27] - 2026-12-15
+
+- O jogo agora tem 7 mundos de 4 fases (28 no total), cada um com seu cenário e terminando com o seu chefão: Ilhas do céu (Rainha Vespa), Ilhas altas (Rei Besouro), Jardim de flores (Larva Gigante), Caverna (Aranha-Âmbar), Floresta de raízes (Colosso de Cera), Dentro da colmeia (Imperatriz do Favo) e Coração da Colmeia (Rei Vespão).
+- Dois cenários novos: Jardim de flores gigantes, sempre de dia, e Floresta de raízes, com ilhas, fundos e enfeites próprios.
+- Três chefões novos:
+  - Aranha-Âmbar: cospe teias que deixam o urso lento, despenca do teto e fica tonta depois de três descidas.
+  - Colosso de Cera: derruba blocos que viram plataformas, sopra mel e só toma dano quando o núcleo brilha.
+  - Rei Vespão, o chefão final: se desfaz num enxame, se remonta tonto e volta com raiva.
+- Coração da Colmeia com um fundo novo, para as últimas 4 fases.
+- A dificuldade continua crescendo depois da fase 14, com mais inimigos nas ilhas maiores.
+- A tela inicial mostra o mundo de cada fase, e a tela de vitória passou para a fase 28.
+- A página de apresentação mostra os 7 mundos e os 7 chefões.
+
 ## [1.0.26] - 2026-12-15
 
 - Imperatriz do Favo, etapa do trono: o segundo leque de bolas de mel sai meio segundo mais tarde, dando tempo de desviar de um e depois do outro.
