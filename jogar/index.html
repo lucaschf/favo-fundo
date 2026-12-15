@@ -179,10 +179,10 @@ function gen(n){
 // ---------- state ----------
 let tapY=-1,menuSel=0,hasKey=0,shield=0,magT=0,bootT=0,selLvl=1,tapX=-1,lPrev=0,rPrev=0,shake=0,energy=100,shown=100,L=null,p=null,cam={x:0,y:0},tick=0,state='load',timer=0,score=0,lives=3,honey=0,lvl=1,best=0,power=0,chk=null,shots=[],stings=[],parts=[],levelHoney=0;
 try{best=+localStorage.getItem('favo-fundo-best')||0}catch(e){}
-let scores=[],lastName='URSO',myRank=-1;try{scores=JSON.parse(localStorage.getItem('favo-fundo-scores')||'[]');if(!Array.isArray(scores))scores=[];lastName=localStorage.getItem('favo-fundo-name')||'URSO'}catch(e){scores=[]}
+let scores=[],lastName='URSO',myRank=-1;try{scores=JSON.parse(localStorage.getItem('favo-fundo-scores')||'[]').sort((a,b)=>b.s-a.s).slice(0,5);if(!Array.isArray(scores))scores=[];lastName=localStorage.getItem('favo-fundo-name')||'URSO'}catch(e){scores=[]}
 if(!scores.length&&best>0)scores=[{n:'URSO',s:best,l:1}];
-const qualifies=sc=>sc>0&&(scores.length<10||sc>scores[scores.length-1].s);
-function saveScore(name){name=(name||'').trim().toUpperCase().slice(0,12)||'URSO';lastName=name;const e={n:name,s:score,l:lvl,d:Date.now()};scores.push(e);scores.sort((a,b)=>b.s-a.s);scores=scores.slice(0,10);myRank=scores.indexOf(e);try{localStorage.setItem('favo-fundo-scores',JSON.stringify(scores));localStorage.setItem('favo-fundo-name',name)}catch(err){}}
+const qualifies=sc=>sc>0&&(scores.length<5||sc>scores[scores.length-1].s);
+function saveScore(name){name=(name||'').trim().toUpperCase().slice(0,12)||'URSO';lastName=name;const e={n:name,s:score,l:lvl,d:Date.now()};scores.push(e);scores.sort((a,b)=>b.s-a.s);scores=scores.slice(0,5);myRank=scores.indexOf(e);try{localStorage.setItem('favo-fundo-scores',JSON.stringify(scores));localStorage.setItem('favo-fundo-name',name)}catch(err){}}
 const nameBox=document.getElementById('nameBox'),nameIn=document.getElementById('nameIn');
 function applyDomLang(){const en=LANG==='en';document.documentElement.lang=en?'en':'pt-BR';
   document.getElementById('tag').textContent=en?'A bear, a sun-orb blaster and a whole lot of wasps between him and the honey.':'Um urso, um lançador de orbes de sol e um monte de vespas entre ele e o mel.';

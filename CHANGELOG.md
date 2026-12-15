@@ -2,6 +2,10 @@
 
 Cada versão lista o que mudou no jogo, na página e nos apps. As versões mais novas ficam no topo.
 
+## [1.0.24] - 2026-12-15
+
+- A tabela de recordes guarda só os 5 melhores, e não mais 10. O nome só é pedido quando a partida entra nesse top 5.
+
 ## [1.0.23] - 2026-12-15
 
 - O jogo agora tem final: a fase 15 é a última, dentro da colmeia.
